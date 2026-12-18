@@ -3,27 +3,23 @@
 <defs><marker id="tip" orient="auto" markerWidth="5.2" markerHeight="5.2" viewBox="0 0 10 10" refX="9.3" refY="5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#b2c1d4"/></marker></defs>
 <rect width="1030" height="358" fill="#0d1117" rx="8"/>
 <g font-family="Inter,Helvetica,Arial,'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">
-<text x="62" y="30" font-size="19" font-weight="500" fill="#c5cedb" >场景</text>
-<rect x="19" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="37" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="55" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="73" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="91" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
-<path d="M62 64v23" fill="none" stroke="#b2c1d4" stroke-width="2.2" marker-end="url(#tip)"/>
-<text x="163" y="30" font-size="19" font-weight="500" fill="#c5cedb" >表演指令</text>
-<rect x="120" y="43" width="13" height="19" rx="1.8" fill="#deb2ff" stroke="#deb2ff" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="138" y="43" width="13" height="19" rx="1.8" fill="#deb2ff" stroke="#deb2ff" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="156" y="43" width="13" height="19" rx="1.8" fill="#deb2ff" stroke="#deb2ff" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="174" y="43" width="13" height="19" rx="1.8" fill="#deb2ff" stroke="#deb2ff" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="192" y="43" width="13" height="19" rx="1.8" fill="#deb2ff" stroke="#deb2ff" stroke-width="1.8" fill-opacity=".25"/>
-<path d="M163 64v23" fill="none" stroke="#b2c1d4" stroke-width="2.2" marker-end="url(#tip)"/>
-<text x="264" y="30" font-size="19" font-weight="500" fill="#c5cedb" >台词</text>
-<rect x="221" y="43" width="13" height="19" rx="1.8" fill="#f1bd78" stroke="#f1bd78" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="239" y="43" width="13" height="19" rx="1.8" fill="#f1bd78" stroke="#f1bd78" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="257" y="43" width="13" height="19" rx="1.8" fill="#f1bd78" stroke="#f1bd78" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="275" y="43" width="13" height="19" rx="1.8" fill="#f1bd78" stroke="#f1bd78" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="293" y="43" width="13" height="19" rx="1.8" fill="#f1bd78" stroke="#f1bd78" stroke-width="1.8" fill-opacity=".25"/>
-<path d="M264 64v23" fill="none" stroke="#b2c1d4" stroke-width="2.2" marker-end="url(#tip)"/>
+<text x="158" y="30" font-size="19" font-weight="500" fill="#c5cedb" >一段自然语言提示词</text>
+<rect x="25.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="43.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="61.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="79.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="97.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="115.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="133.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="151.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="169.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="187.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="205.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="223.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="241.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="259.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="277.5" y="43" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<path d="M158 64v23" fill="none" stroke="#b2c1d4" stroke-width="2.2" marker-end="url(#tip)"/>
 <rect x="36" y="88" width="264" height="44" rx="5" fill="#122438" stroke="#7db8ff" stroke-width="1.8" />
 <rect x="31" y="93" width="264" height="44" rx="5" fill="#122438" stroke="#7db8ff" stroke-width="1.8" />
 <rect x="26" y="98" width="264" height="44" rx="5" fill="#152e4b" stroke="#7db8ff" stroke-width="1.8" />

@@ -2,7 +2,7 @@
 
 [LycheeAudio](README.md)　/　**Architecture**　·　[简体中文](ARCHITECTURE.zh-CN.md)
 
-LycheeAudio synthesizes multi-speaker dialogue as a single sequence of audio latents conditioned on a scene prompt. The prompt specifies the speakers, the text of each turn and the intended delivery. All turns occupy the same temporal grid, so the model can represent a speaker’s pause and the next speaker’s response in the same sequence.
+LycheeAudio synthesizes multi-speaker dialogue as a single sequence of audio latents conditioned on one natural language prompt. The scene, voices, lines and delivery instructions form a single text sequence. All turns occupy the same temporal grid, so the model can represent a speaker’s pause and the next speaker’s response in the same sequence.
 
 <img src="figures/architecture.svg" width="100%" alt="A. Gemma hidden states produce text context for an iterative audio velocity model and a stereo decoder. B. Each audio block contains gated self-attention with RoPE, text cross-attention and a gated feed-forward layer, with three residual connections.">
 
@@ -71,4 +71,4 @@ The final sequence $x_K$ is reshaped to $z \in \mathbb{R}^{C\times T\times F}$. 
 
 ## Scope and credits
 
-This description covers inference with the audio components of [Lightricks’ LTX-2.5](https://github.com/Lightricks/LTX-2) and the [Gemma](https://github.com/google-deepmind/gemma) text encoder from Google DeepMind. The preview includes documentation and interactive prompts. Model weights and inference code are not included.
+LycheeAudio uses Google DeepMind’s [Gemma](https://github.com/google-deepmind/gemma) text encoder. This preview includes architecture notes, [audio demos and their prompts](README.md#audio-demos). Model weights and inference code are not included.

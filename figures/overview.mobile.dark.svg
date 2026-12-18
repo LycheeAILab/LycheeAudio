@@ -1,16 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 370" width="496" height="370" role="img" aria-labelledby="title"><title id="title">LycheeAudio inference</title><defs><marker id="tip" orient="auto" markerWidth="5.2" markerHeight="5.2" viewBox="0 0 10 10" refX="9.3" refY="5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#b2c1d4"/></marker></defs>
 <rect width="496" height="370" fill="#0d1117" rx="8"/>
 <g font-family="Inter,Helvetica,Arial,'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">
-<text x="106" y="26" font-size="21" font-weight="600" fill="#c5cedb" >Scene prompt</text>
-<rect x="20" y="41" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="38" y="41" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="56" y="41" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="80" y="41" width="13" height="19" rx="1.8" fill="#deb2ff" stroke="#deb2ff" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="98" y="41" width="13" height="19" rx="1.8" fill="#deb2ff" stroke="#deb2ff" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="116" y="41" width="13" height="19" rx="1.8" fill="#deb2ff" stroke="#deb2ff" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="140" y="41" width="13" height="19" rx="1.8" fill="#f1bd78" stroke="#f1bd78" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="158" y="41" width="13" height="19" rx="1.8" fill="#f1bd78" stroke="#f1bd78" stroke-width="1.8" fill-opacity=".25"/>
-<rect x="176" y="41" width="13" height="19" rx="1.8" fill="#f1bd78" stroke="#f1bd78" stroke-width="1.8" fill-opacity=".25"/>
+<text x="106" y="26" font-size="19" font-weight="600" fill="#c5cedb" >One text prompt</text>
+<rect x="18.5" y="41" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="36.5" y="41" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="54.5" y="41" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="72.5" y="41" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="90.5" y="41" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="108.5" y="41" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="126.5" y="41" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="144.5" y="41" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="162.5" y="41" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="180.5" y="41" width="13" height="19" rx="1.8" fill="#7cb4fc" stroke="#7cb4fc" stroke-width="1.8" fill-opacity=".25"/>
 <path d="M106 61v27" fill="none" stroke="#b2c1d4" stroke-width="2.2" marker-end="url(#tip)"/>
 <rect x="11" y="89" width="190" height="42" rx="5" fill="#152e4b" stroke="#7db8ff" stroke-width="1.8" />
 <text x="106" y="116.65" font-size="19" font-weight="600" fill="#ebf0f7" >Gemma encoder</text>

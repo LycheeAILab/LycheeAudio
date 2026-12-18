@@ -2,7 +2,7 @@
 
 [LycheeAudio](README.zh-CN.md)　/　**模型架构**　·　[English](ARCHITECTURE.md)
 
-LycheeAudio 以场景提示词为条件，在同一条音频潜变量序列上合成多人的对白。提示词包含各个角色的声音描述、台词以及每句话的表演要求。所有轮次共享同一时间网格，因此上一位说话人的停顿和下一位说话人的回应可以在同一条序列中建模。
+LycheeAudio 接收一段自然语言提示词，在同一条音频潜变量序列上合成多人对白。场景、角色声音、台词和逐句表演要求共同构成一条文本序列。所有轮次共享同一时间网格，因此上一位说话人的停顿和下一位说话人的回应可以在同一条序列中建模。
 
 <img src="figures/architecture.zh-CN.svg" width="100%" alt="左图展示从 Gemma 多层隐藏状态到条件速度场、迭代采样和立体声解码的路径。右图展开带旋转位置编码的门控自注意力、文本交叉注意力、门控前馈网络及三条残差连接。">
 
@@ -71,4 +71,4 @@ $$
 
 ## 发布范围与致谢
 
-本文介绍推理流程。LycheeAudio 使用了 [Lightricks 的 LTX-2.5](https://github.com/Lightricks/LTX-2) 音频组件和 Google DeepMind 的 [Gemma](https://github.com/google-deepmind/gemma) 文本编码器。本次预览包含文档和交互式提示词示例，暂不提供模型权重及推理代码。
+LycheeAudio 使用 Google DeepMind 的 [Gemma](https://github.com/google-deepmind/gemma) 文本编码器。本次预览包含架构说明、[音频示例及对应提示词](README.zh-CN.md#音频示例)，暂不提供模型权重及推理代码。
