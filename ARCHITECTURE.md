@@ -1,62 +1,74 @@
-# How LycheeAudio renders a scene
+# LycheeAudio model architecture
 
 [LycheeAudio](README.md)　/　**Architecture**　·　[简体中文](ARCHITECTURE.zh-CN.md)
 
-The pause between a question and its answer can change the meaning of both lines. LycheeAudio models all turns on **one shared audio timeline**. One prompt describes the speakers, their lines and how each line should sound. The model generates one continuous stereo recording.
+LycheeAudio synthesizes multi-speaker dialogue as a single sequence of audio latents conditioned on a scene prompt. The prompt specifies the speakers, the text of each turn and the intended delivery. All turns occupy the same temporal grid, so the model can represent a speaker’s pause and the next speaker’s response in the same sequence.
 
-![A scene prompt passes through Gemma and an audio connector. The context guides iterative sampling from noise, followed by VAE decoding and a vocoder.](docs/assets/architecture.svg)
+<img src="figures/architecture.svg" width="100%" alt="A. Gemma hidden states produce text context for an iterative audio velocity model and a stereo decoder. B. Each audio block contains gated self-attention with RoPE, text cross-attention and a gated feed-forward layer, with three residual connections.">
 
-## 1. Encode the direction
+**Figure 1. LycheeAudio inference.** (a) The audio transformer predicts a velocity for the whole scene at each noise level. The codec decodes the final state once. (b) A single transformer block. Blue denotes the text path, ochre denotes timestep modulation and green denotes audio processing. Circled dots and plus signs denote elementwise products and residual additions.
 
-Consider the line *“I waited.”* In a prompt, the same words can come with different instructions.
+[Full-size vector figure](figures/architecture.svg)　·　[LaTeX/TikZ source](figures/architecture.tex)
 
-> She answers immediately, laughing. “I waited.”
+## 1. Text conditioning
 
-> She takes a breath. In a low, even voice, she says, “I waited.”
-
-The **Gemma text encoder** reads the full prompt, including the other speaker’s lines. For each token, the conditioning path normalizes hidden states from multiple layers using their root mean square, concatenates them and masks padding. An audio projection and a learned connector transform these features into the context used by the audio transformer.
-
-Speaker descriptions and delivery cues travel through this same text path. They do not require speaker IDs, separate style tags or timestamps for each turn.
-
-## 2. Sample one sequence for the conversation
-
-The audio-only transformer follows the [LTX-2](https://github.com/Lightricks/LTX-2) architecture. The requested duration determines how many latent frames to allocate. The seed initializes a sequence of Gaussian noise with that length.
-
-At each step, **self-attention** connects positions on the audio timeline. **Cross-attention** lets those positions attend to the prompt context. The transformer predicts a velocity for the entire sequence, so a single update covers all speakers and the spaces between their turns.
-
-<details>
-<summary><strong>Sampling equations and reference settings</strong></summary>
-
-The reference implementation uses the LTX-2 noise schedule. With classifier-free guidance (CFG), the same audio state is evaluated against the scene prompt and an empty prompt. For guidance scale $w$, the velocity is
+For a prompt $p$, the Gemma encoder returns hidden states $H^{(0)},\ldots,H^{(J)}$. Each state has shape $N\times d_g$, where $N$ is the padded token count. The batch axis is omitted throughout. The text path applies RMS normalization independently to each token at each layer, concatenates the resulting features along the channel axis and masks padding.
 
 $$
-v = v_{\mathrm{empty}} + w\,(v_{\mathrm{scene}} - v_{\mathrm{empty}}).
+H = \operatorname{Concat}_{j=0}^{J}\bigl(\operatorname{RMSNorm}(H^{(j)})\bigr).
 $$
 
-At $w=1$, only the scene prediction is needed. An Euler step advances the latent sequence from one noise level to the next.
+After rescaling, an audio projection $W_a$ maps these features into the connector space. The connector consists of $M$ one-dimensional transformer blocks with rotary self-attention and feed-forward sublayers. Its output $c_p \in \mathbb{R}^{N\times d_c}$ supplies the text context at every sampling step. The empty prompt follows the same path to produce $c_{\varnothing}$ for classifier-free guidance.
+
+## 2. Shared audio timeline
+
+Let $D$ be the requested duration in seconds, $f_a$ the codec analysis rate and $r$ the mel hop length in samples. With a temporal downsampling factor of four, the reference implementation allocates
 
 $$
-x_{i+1} = x_i + (\sigma_{i+1} - \sigma_i)\,v.
+T = \left\lceil \frac{D f_a}{4r}\right\rceil + 1
 $$
 
-| Setting | Reference default | Role |
-| --- | ---: | --- |
-| Sampling steps | 32 | Number of latent updates |
-| CFG scale | 2.0 | Strength of the difference between the two predictions |
-| Seed | 44 | Initialization of the noise sequence |
+latent frames, including the endpoint frame used by the causal codec. Each frame contains $C$ latent channels and $F$ frequency bins. At sampling step $i$, the input projection maps $x_i \in \mathbb{R}^{T\times (CF)}$ to $h_0 \in \mathbb{R}^{T\times d}$. The transformer then applies $L$ blocks at the same temporal resolution.
 
-The duration is specified separately for each scene. These values describe the reference sampler. Individual demo settings may vary.
+### Inside an audio transformer block
 
-</details>
+For layer $\ell$, let $e_i$ denote the embedding of noise level $\sigma_i$. For each modulated sublayer, a scale, shift and residual gate are derived from the timestep embedding and learned layer parameters. Write the modulation as
 
-## 3. Decode the waveform
+$$
+\mathcal{M}(h,e_i) = (1+\gamma_i)\odot\operatorname{RMSNorm}(h)+\beta_i.
+$$
 
-After the final update, the sequence is reshaped into the audio codec’s latent grid. The **audio VAE decoder** reconstructs acoustic features and the **vocoder** converts them into a two-channel waveform. The reference implementation trims the waveform to the requested sample count at the vocoder’s output rate and writes a 16-bit PCM WAV.
+The indices for the layer and sublayer are suppressed. The three residual paths in Figure 1b are
 
-The left and right channels carry the stereo mix of all voices.
+$$
+\begin{gathered}
+u = h_\ell + g_{\mathrm{sa}}\odot\operatorname{SA}_{\mathrm{RoPE}}(\mathcal{M}_{\mathrm{sa}}(h_\ell,e_i)),\\
+r_\ell = u+\operatorname{CA}(\operatorname{RMSNorm}(u),c_p),\\
+h_{\ell+1} = r_\ell+g_{\mathrm{ff}}\odot\operatorname{FFN}(\mathcal{M}_{\mathrm{ff}}(r_\ell,e_i)).
+\end{gathered}
+$$
+
+- **Self-attention** applies rotary position embeddings (RoPE) to audio queries and keys using positions on the shared timeline.
+- **Cross-attention** uses the audio states as queries and the text context as keys and values. The figure shows the base path. A checkpoint can additionally enable adaptive modulation of the cross-attention inputs and output.
+- **Feed-forward layers** expand the hidden width, apply a GELU nonlinearity and project back to $d$ channels.
+
+A timestep-modulated LayerNorm and a final projection $W_{\mathrm{out}}$ map $h_L$ back to the latent width to produce the velocity prediction $v_\theta$.
+
+## 3. Guided sampling and decoding
+
+Starting from Gaussian noise $x_0$, the sampler follows an LTX-2 noise schedule over $K$ steps. For a fixed state $x_i$, define $v_p=v_\theta(x_i,\sigma_i,c_p)$ and let $v_{\varnothing}$ denote the corresponding prediction for the empty prompt. Classifier-free guidance (CFG) with scale $w$ and an Euler update give
+
+$$
+\begin{gathered}
+v_i = v_{\varnothing}+w(v_p-v_{\varnothing}),\\
+x_{i+1} = x_i+(\sigma_{i+1}-\sigma_i)v_i.
+\end{gathered}
+$$
+
+At $w=1$ the sampler skips the empty-prompt prediction. The reference defaults are 32 updates, a guidance scale of 2.0 and seed 44. The layer counts and widths in Figure 1 are checkpoint-dependent.
+
+The final sequence $x_K$ is reshaped to $z \in \mathbb{R}^{C\times T\times F}$. An audio VAE decoder reconstructs acoustic features and a vocoder produces a stereo waveform. The reference implementation trims it to $S$ samples per channel at the vocoder’s output rate and writes 16-bit PCM WAV. The two channels carry the stereo mix of all speakers.
 
 ## Scope and credits
 
-This overview covers inference. The preview includes documentation and examples. Model weights and inference code are outside this release.
-
-LycheeAudio uses the audio components of [Lightricks’ LTX-2.5](https://github.com/Lightricks/LTX-2) and the [Gemma](https://github.com/google-deepmind/gemma) text encoder from Google DeepMind.
+This description covers inference with the audio components of [Lightricks’ LTX-2.5](https://github.com/Lightricks/LTX-2) and the [Gemma](https://github.com/google-deepmind/gemma) text encoder from Google DeepMind. The preview includes documentation and interactive prompts. Model weights and inference code are not included.

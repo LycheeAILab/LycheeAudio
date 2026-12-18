@@ -1,0 +1,170 @@
+% LycheeAudio inference figure. XeLaTeX, PGF/TikZ, TeX Live 2024.
+% Run from the directory that contains this file. For Chinese, add
+% \def\Chinese{1} before \input and set -jobname=architecture.zh-CN.
+% xelatex -no-pdf -jobname=architecture "\def\ToSVG{1}\input{architecture.tex}"
+% dvisvgm -n -b papersize --precision=4 architecture.xdv -o architecture.svg
+\ifdefined\ToSVG\def\pgfsysdriver{pgfsys-dvisvgm.def}\fi
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath}
+\usepackage{fontspec,unicode-math}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf]
+\setmathfont{texgyretermes-math.otf}
+\ifdefined\Chinese
+  \usepackage{xeCJK}
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \newcommand{\tr}[2]{#2}
+\else
+  \newcommand{\tr}[2]{#1}
+\fi
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{ink}{HTML}{161B23}
+\definecolor{rulecolor}{HTML}{7F8995}
+\definecolor{condition}{HTML}{29568A}
+\definecolor{latent}{HTML}{275F56}
+\definecolor{timecode}{HTML}{855416}
+\definecolor{textbg}{HTML}{E5EFFB}
+\definecolor{audiobg}{HTML}{E2F1EC}
+\definecolor{modbg}{HTML}{FBF0DA}
+\definecolor{opbg}{HTML}{F4F5F6}
+\newcommand{\figfont}{\fontsize{10.5}{12}\selectfont}
+\newcommand{\subfont}{\fontsize{9.5}{11}\selectfont}
+\newcommand{\titlefont}{\fontsize{12.25}{14}\selectfont\bfseries}
+\newcommand{\mat}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \foreach \x in {0,...,4} \foreach \y in {0,...,1}{
+    \pgfmathtruncatemacro{\amount}{15+mod(57*\x+28*\y+#3,64)}
+    \filldraw[fill=condition!\amount!white,draw=white,line width=.33pt]
+      (4*\x,4*\y) rectangle ++(4,4);
+  }
+  \draw[condition,line width=.48pt] (0,0) rectangle (20,8);
+  \end{scope}}
+\begin{document}
+\begin{tikzpicture}[
+  x=1pt,y=-1pt, font=\figfont, text=ink, draw=ink, line join=round,
+  every node/.style={inner sep=1.4pt,outer sep=0pt,align=center},
+  block/.style={rectangle,draw=ink,fill=opbg,line width=.62pt,minimum height=21pt,minimum width=120pt},
+  txt/.style={block,draw=condition,fill=textbg},
+  aud/.style={block,draw=latent,fill=audiobg},
+  mod/.style={block,draw=timecode,fill=modbg},
+  flow/.style={line width=.76pt,-{Stealth[length=4.4pt,width=4.0pt]}},
+  cond/.style={flow,draw=condition},
+  signal/.style={flow,draw=timecode},
+  op/.style={circle,draw=ink,fill=white,minimum size=10pt,inner sep=0pt,line width=.68pt},
+  tinylabel/.style={font=\subfont,inner sep=2pt,fill=white},
+  dot/.style={circle,inner sep=0pt,minimum size=2.9pt,fill=ink},
+  skip/.style={flow,line width=.67pt}
+]
+\fill[white] (-3,-3) rectangle (555,342);
+\draw[rulecolor,line width=.48pt] (0,22) -- (341,22) (359,22) -- (552,22);
+\draw[rulecolor,line width=.44pt] (350,3) -- (350,338);
+\node[font=\titlefont] at (170,10) {\tr{(a)\enspace Conditional audio generation}{(a)\enspace 文本条件下的音频生成}};
+\node[font=\titlefont] at (455.5,10) {\tr{(b)\enspace Audio transformer block}{(b)\enspace 音频 Transformer 层}};
+
+% (a) Conditioning branch. The connector operates in token space.
+\node (prompt) at (69,37) {\tr{Scene prompt $p$ or $\varnothing$}{场景提示词 $p$ 或空提示词 $\varnothing$}};
+\foreach \d in {4,2}{\node[txt] at (69+\d,67-\d) {};}
+\node[txt] (gemma) at (69,67) {\tr{Gemma text encoder}{Gemma 文本编码器}};
+\draw[flow] (prompt) -- (69,52);
+\foreach \x/\seed/\lab in {20/17/0,52/32/1,116/11/J}{
+  \draw[cond] (\x,77.5) -- (\x,88);
+  \mat{\x-10}{88}{\seed}
+  \node[font=\subfont] at (\x,104) {$H^{(\lab)}$};
+  \draw[cond] (\x,111) -- (\x,120);
+}
+\node at (84,95) {$\cdots$};
+\node[block] (norm) at (69,130.5) {\tr{RMSNorm + concat.}{RMS 归一化与层间拼接}};
+\node[txt] (proj) at (69,163) {\tr{Audio projection $W_a$}{音频投影 $W_a$}};
+\node[txt] (connector) at (69,195.5) {\tr{1D connector}{一维连接器}\enspace $\times M$};
+\draw[cond] (norm) -- (proj);
+\draw[cond] (proj) -- (connector);
+\draw[cond] (connector) -- (69,218);
+\foreach \i in {0,...,14}{
+  \pgfmathtruncatemacro{\shade}{14+mod(29*\i,61)}
+  \filldraw[fill=condition!\shade!white,draw=white,line width=.5pt] (16.5+7*\i,218) rectangle ++(7,10);
+}
+\draw[condition,line width=.55pt] (16.5,218) rectangle (121.5,228);
+\node[text=condition] at (69,241) {$c_p \in \mathbb{R}^{N \times d_c}$};
+
+% (a) Latent state, conditioned velocity network and solver.
+\node (noise) at (231,37) {$x_0 \sim \mathcal{N}(0,I)$};
+\node[dot] (state) at (231,53) {};
+\draw[line width=.76pt] (noise) -- (state);
+\node[block] (input) at (231,79) {\tr{Input projection $W_\mathrm{in}$}{输入投影 $W_\mathrm{in}$}};
+\draw[flow] (state) -- (input) node[midway,left=3pt] {$x_i$};
+\foreach \d in {5,2.5}{\node[aud,minimum height=32pt] at (231+\d,132-\d) {};}
+\node[aud,minimum height=32pt] (stack) at (231,132) {\tr{Audio transformer}{音频 Transformer}\\[-1pt]\tr{block (b)}{模块 (b)}\enspace $\times L$};
+\draw[flow] (input) -- (231,111) node[midway,left=3pt] {$h_0$};
+\draw[cond] (121.5,223) -- (150,223) |- (stack.west);
+\node[block] (head) at (231,184) {\tr{AdaLN + $W_\mathrm{out}$}{自适应层归一化与 $W_\mathrm{out}$}};
+\draw[flow] (stack) -- (head) node[midway,left=3pt] {$h_L$};
+\node[text=timecode] (sigma) at (311,101) {$\sigma_i$};
+\node[dot,fill=timecode] (sigmafork) at (311,132) {};
+\draw[signal] (sigma) -- (sigmafork.center) -- (296,132);
+\draw[signal] (sigmafork.center) |- (head.east);
+\node[block] (solver) at (231,237) {\tr{CFG and Euler step}{CFG 引导与欧拉更新}};
+\draw[flow] (head) -- (solver) node[midway,fill=white,inner sep=3pt] {$v_\theta(x_i,\sigma_i,c_p)$};
+\draw[flow,preaction={draw=white,line width=3.2pt,-}]
+   (state.center) -- (161,53) |- (solver.west);
+\node[anchor=east,font=\subfont] at (160,236) {$x_i$};
+\draw[flow] (solver.east) -- (335,237) |- (state.east);
+\fill[ink] (state.center) circle[radius=1.42pt];
+\node[rotate=90,tinylabel] at (335,145) {\tr{Iterate}{采样步}\quad $i=0,\ldots,K-1$};
+\node[anchor=south] at (312,237) {$x_{i+1}$};
+
+% Only the final state is decoded.
+\draw[flow] (solver) -- (231,265) -- (40,265) -- (40,292);
+\node[fill=white,inner sep=3pt] at (142,265) {$x_K \in \mathbb{R}^{T \times (CF)}$};
+\node[block,minimum width=70pt] (unpack) at (40,302.5) {\tr{Unpatchify}{重排潜变量}};
+\node[aud,minimum width=100pt] (decoder) at (141,302.5) {\tr{Audio VAE decoder}{音频 VAE 解码器}};
+\node[aud,minimum width=60pt] (vocoder) at (237,302.5) {\tr{Vocoder}{声码器}};
+\draw[flow] (unpack) -- (decoder);
+\draw[flow] (decoder) -- (vocoder);
+\draw[flow] (vocoder) -- (282,302.5);
+\node[font=\subfont] at (40,327) {$z\in\mathbb{R}^{C\times T\times F}$};
+\node[font=\subfont] at (141,327) {\tr{Acoustic features}{声学特征}};
+\node[font=\subfont] at (304,327) {$y\in\mathbb{R}^{2\times S}$};
+\foreach \y/\offset in {296/0,309/7}{
+  \draw[latent,line width=.4pt] (284,\y) -- (339,\y);
+  \foreach \j in {0,...,73}{
+    \pgfmathsetmacro{\amp}{.38+(1.55+3.55*(sin(5.7*\j+\offset))^4)*abs(cos(41*\j+\offset)*cos(22*\j+11))}
+    \draw[latent,line width=.62pt] (284+.75*\j,\y-\amp) -- (284+.75*\j,\y+\amp);
+  }
+}
+
+% (b) Residual branches in a single audio block.
+\begin{scope}[block/.append style={minimum height=18pt},dot/.append style={minimum size=2.25pt}]
+\node (hidden) at (461,35) {$h_\ell \in \mathbb{R}^{T\times d}$};
+\node[mod] (ada1) at (461,62) {\tr{Modulated RMSNorm}{调制 RMS 归一化}};
+\node[aud] (sa) at (461,92) {\tr{Self-attention (RoPE)}{自注意力（RoPE）}};
+\node[op] (mul1) at (461,113) {};
+\fill[ink] (mul1.center) circle[radius=1.35pt];
+\node[op] (add1) at (461,130) {$+$};
+\node[block] (rms) at (461,152) {RMSNorm};
+\node[txt] (ca) at (461,185) {\tr{Text cross-attention}{文本交叉注意力}};
+\node[op] (add2) at (461,207) {$+$};
+\node[mod] (ada2) at (461,229) {\tr{Modulated RMSNorm}{调制 RMS 归一化}};
+\node[aud] (ffn) at (461,259) {\tr{Feed-forward (GELU)}{前馈网络（GELU）}};
+\node[op] (mul2) at (461,281) {};
+\fill[ink] (mul2.center) circle[radius=1.35pt];
+\node[op] (add3) at (461,298) {$+$};
+\node (out) at (461,324) {$h_{\ell+1} \in \mathbb{R}^{T\times d}$};
+\foreach \a/\b in {hidden/ada1,ada1/sa,sa/mul1,mul1/add1,add1/rms,rms/ca,ca/add2,add2/ada2,ada2/ffn,ffn/mul2,mul2/add3,add3/out}
+  \draw[flow] (\a) -- (\b);
+\foreach \y/\target in {45/add1,137.5/add2,214.5/add3}{
+  \node[dot] at (461,\y) {};
+  \draw[skip] (461,\y) -- (540,\y) |- (\target.east);
+}
+\foreach \y/\target in {62/ada1,229/ada2}{
+  \node[text=timecode] (m) at (375,\y) {$e_i$};
+  \draw[signal] (m) -- (\target);
+}
+\node[text=timecode] (g1) at (416,113) {$g_{\rm sa}$};
+\node[text=timecode] (g2) at (416,281) {$g_{\rm ff}$};
+\draw[signal] (g1) -- (mul1);
+\draw[signal] (g2) -- (mul2);
+\node[text=condition] (ctx) at (366,185) {$c_p$};
+\draw[cond] (ctx) -- (ca.west) node[midway,above=1pt,font=\subfont,text=condition] {$K,V$};
+\node[font=\subfont,anchor=west] at (465,168) {$Q$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

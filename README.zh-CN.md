@@ -39,11 +39,13 @@
 
 ## 模型架构
 
-![推理流程。Gemma 编码整段场景提示词，引导音频 Transformer 对整场对话采样。音频 VAE 解码器与声码器将结果还原为立体声。](docs/assets/architecture.zh-CN.svg)
+LycheeAudio 在**同一条音频时间线**上建模整场对话。Gemma 文本编码器和音频连接器对完整提示词编码一次，LTX-2.5 音频 Transformer 在每个采样步复用文本条件，联合更新所有角色的对白。
 
-所有角色共享**同一条音频时间线**。Gemma 文本编码器、音频投影层和可学习的连接器将提示词转换成文本条件。LTX-2.5 音频 Transformer 在每一步采样时更新整场对话的潜变量，最后由音频 VAE 解码器和声码器还原出立体声波形。
+<img src="figures/architecture.zh-CN.svg" width="100%" alt="左图展示从 Gemma 多层隐藏状态到条件速度场、迭代采样和立体声解码的路径。右图展开带旋转位置编码的门控自注意力、文本交叉注意力、门控前馈网络及三条残差连接。">
 
-[深入了解模型架构与采样公式 →](ARCHITECTURE.zh-CN.md)
+**图 1**　（a）文本条件编码、潜变量迭代采样与立体声波形解码。（b）单层音频 Transformer 的内部结构。在自注意力和前馈网络之间，交叉注意力以音频隐藏状态作为查询，从文本条件中读取键和值。
+
+[架构说明与公式](ARCHITECTURE.zh-CN.md)　·　[原尺寸矢量图](figures/architecture.zh-CN.svg)　·　[TikZ 源文件](figures/architecture.tex)
 
 ## 发布范围
 

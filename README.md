@@ -39,11 +39,13 @@ Ning and Chuan meet on the platform as the last train pulls in. The words stay t
 
 ## Architecture
 
-![LycheeAudio inference. Gemma encodes the scene, an audio transformer samples the conversation, and the audio VAE decoder and vocoder produce a stereo waveform.](docs/assets/architecture.svg)
+LycheeAudio represents the entire conversation on **one audio timeline**. The Gemma encoder and audio connector encode the full prompt once. An LTX-2.5 audio transformer uses this context at each sampling step to update all turns together.
 
-All speakers share **one audio timeline**. A Gemma text encoder, audio projection and learned connector turn the prompt into context for the LTX-2.5 audio transformer. The transformer updates the whole scene at each sampling step. An audio VAE decoder and vocoder then convert the final latents into stereo audio.
+<img src="figures/architecture.svg" width="100%" alt="A. Gemma hidden states produce text context for an iterative audio velocity model and a stereo decoder. B. Each audio block contains gated self-attention with RoPE, text cross-attention and a gated feed-forward layer, with three residual connections.">
 
-[Read the architecture notes and sampling equations →](ARCHITECTURE.md)
+**Figure 1.** (a) Text conditioning, iterative latent sampling and stereo waveform decoding. (b) One of the $L$ audio transformer blocks. Audio queries attend to text keys and values between the self-attention and feed-forward sublayers.
+
+[Architecture and equations](ARCHITECTURE.md)　·　[Vector figure](figures/architecture.svg)　·　[TikZ source](figures/architecture.tex)
 
 ## Release status
 
