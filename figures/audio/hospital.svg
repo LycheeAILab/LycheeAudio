@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="34" viewBox="0 0 210 34" role="img" aria-label="Play At the bedside · 0:17">
+  <title>Play At the bedside · 0:17</title>
+  <style>
+    .wave { stroke: #276acc }
+    .disc { fill: #165cbd }
+    .stamp { fill: #435978 }
+    .play { fill: #fff }
+    @media (prefers-color-scheme: dark) {
+      .wave { stroke: #78afff }
+      .disc { fill: #87b9ff }
+      .stamp { fill: #c4d8ee }
+      .play { fill: #0d1c35 }
+    }
+  </style>
+  <circle class="disc" cx="14.5" cy="17" r="13.5"/>
+  <path class="play" d="M11.5 11.4 20 17l-8.5 5.6Z"/>
+  <path class="wave" fill="none" stroke-width="1.65" stroke-linecap="round" d="M36 15.9v2.2M38.48 4.5v25M40.96 7.5v18.9M43.44 7v20M45.92 14.7v4.5M48.4 6.6v20.8M50.88 5.2v23.5M53.36 6.4v21.2M55.84 7.8v18.5M58.32 9.1v15.8M60.8 10.8v12.4M63.28 15.9v2.2M65.76 15.5v3.1M68.24 14.9v4.3M70.72 15.4v3.1M73.2 15.9v2.2M75.68 9.9v14.3M78.16 10.5v13M80.64 15.6v2.7M83.12 15.9v2.2M85.6 15.9v2.3M88.08 10.9v12.2M90.56 10.5v13.1M93.04 10.6v12.7M95.52 13.7v6.6M98 15.5v3.1M100.48 15.9v2.2M102.96 11.9v10.3M105.44 9.6v14.8M107.92 10.1v13.8M110.4 15.6v2.7M112.88 9.6v14.9M115.36 10.2v13.7M117.84 11.8v10.4M120.32 14.9v4.3M122.8 11.2v11.6M125.28 10.2v13.6M127.76 10.6v12.9M130.24 10.6v12.7M132.72 11.4v11.1M135.2 15.9v2.2M137.68 14.8v4.4M140.16 15.9v2.3M142.64 4v26M145.12 7v20M147.6 7v20.1M150.08 6.9v20.2M152.56 8.2v17.6M155.04 9.3v15.4M157.52 7.5v19.1M160 7.7v18.7M162.48 10.9v12.3M164.96 11.8v10.3"/>
+  <text class="stamp" x="208" y="21.3" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500">0:17</text>
+</svg>

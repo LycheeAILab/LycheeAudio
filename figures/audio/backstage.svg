@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="34" viewBox="0 0 210 34" role="img" aria-label="Play Backstage · 0:18">
+  <title>Play Backstage · 0:18</title>
+  <style>
+    .wave { stroke: #276acc }
+    .disc { fill: #165cbd }
+    .stamp { fill: #435978 }
+    .play { fill: #fff }
+    @media (prefers-color-scheme: dark) {
+      .wave { stroke: #78afff }
+      .disc { fill: #87b9ff }
+      .stamp { fill: #c4d8ee }
+      .play { fill: #0d1c35 }
+    }
+  </style>
+  <circle class="disc" cx="14.5" cy="17" r="13.5"/>
+  <path class="play" d="M11.5 11.4 20 17l-8.5 5.6Z"/>
+  <path class="wave" fill="none" stroke-width="1.65" stroke-linecap="round" d="M36 10.3v13.4M38.48 4.2v25.5M40.96 4.9v24.1M43.44 6.8v20.4M45.92 11.7v10.7M48.4 9.4v15.3M50.88 8.5v16.9M53.36 4.1v25.8M55.84 4v26M58.32 4.4v25.2M60.8 6.4v21.3M63.28 8.4v17.1M65.76 10.4v13.1M68.24 7.3v19.3M70.72 10.7v12.5M73.2 8.7v16.5M75.68 7.7v18.5M78.16 12.6v8.9M80.64 7.8v18.3M83.12 11v12M85.6 15.3v3.4M88.08 6v22.1M90.56 7.8v18.5M93.04 5.3v23.4M95.52 14.1v5.8M98 4.6v24.8M100.48 4v26M102.96 5.2v23.7M105.44 13.8v6.5M107.92 13v8M110.4 4v26M112.88 6.6v20.8M115.36 7v20.1M117.84 4.9v24.1M120.32 9.8v14.3M122.8 7.9v18.1M125.28 7v20M127.76 14.1v5.7M130.24 9.4v15.1M132.72 9.9v14.2M135.2 14.2v5.5M137.68 12.6v8.9M140.16 11.3v11.3M142.64 15.9v2.3M145.12 14.8v4.4M147.6 10.1v13.8M150.08 11.9v10.1M152.56 15.9v2.1M155.04 10v14M157.52 8.6v16.8M160 10.2v13.6M162.48 9.8v14.3M164.96 12.1v9.8"/>
+  <text class="stamp" x="208" y="21.3" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500">0:18</text>
+</svg>

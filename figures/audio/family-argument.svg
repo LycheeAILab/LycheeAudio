@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="34" viewBox="0 0 210 34" role="img" aria-label="Play The last word · 0:26">
+  <title>Play The last word · 0:26</title>
+  <style>
+    .wave { stroke: #276acc }
+    .disc { fill: #165cbd }
+    .stamp { fill: #435978 }
+    .play { fill: #fff }
+    @media (prefers-color-scheme: dark) {
+      .wave { stroke: #78afff }
+      .disc { fill: #87b9ff }
+      .stamp { fill: #c4d8ee }
+      .play { fill: #0d1c35 }
+    }
+  </style>
+  <circle class="disc" cx="14.5" cy="17" r="13.5"/>
+  <path class="play" d="M11.5 11.4 20 17l-8.5 5.6Z"/>
+  <path class="wave" fill="none" stroke-width="1.65" stroke-linecap="round" d="M36 7.8v18.4M38.48 10.9v12.3M40.96 11.5v11.1M43.44 7.1v19.8M45.92 10.2v13.6M48.4 5.4v23.2M50.88 10.8v12.3M53.36 12.6v8.8M55.84 13.2v7.7M58.32 11.1v11.8M60.8 9.3v15.4M63.28 7.7v18.6M65.76 14.2v5.5M68.24 15.5v3M70.72 9v16.1M73.2 8.2v17.5M75.68 10.6v12.7M78.16 7.5v18.9M80.64 6.7v20.5M83.12 11v12.1M85.6 11.5v11.1M88.08 15.9v2.2M90.56 10.1v13.8M93.04 8.5v16.9M95.52 11.9v10.3M98 8.5v17M100.48 9.1v15.8M102.96 9.1v15.8M105.44 14.4v5.3M107.92 10.3v13.3M110.4 10.7v12.5M112.88 8v18.1M115.36 4v26M117.84 14.6v4.7M120.32 14.8v4.4M122.8 12.7v8.7M125.28 6.5v21M127.76 6.7v20.6M130.24 9.3v15.4M132.72 7.7v18.7M135.2 12.4v9.2M137.68 9.4v15.2M140.16 11.1v11.9M142.64 12.8v8.4M145.12 11.4v11.3M147.6 12v10.1M150.08 15.9v2.2M152.56 11.1v11.8M155.04 9.2v15.6M157.52 11.6v10.8M160 8.9v16.2M162.48 9.7v14.5M164.96 15.3v3.5"/>
+  <text class="stamp" x="208" y="21.3" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500">0:26</text>
+</svg>
