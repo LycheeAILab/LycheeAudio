@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="la-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E4A8F" />
+      <stop offset="100%" stop-color="#0F254A" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="108" fill="url(#la-icon-grad)" />
+  <g transform="translate(97, 66) scale(1.505)" fill="#FFFFFF">
+    <g transform="scale(0.88, 1)">
+      <path d="M 56 0 A 52 52 0 0 0 0 52 L 0 200 A 50 50 0 0 0 50 252 L 96 252 L 144 198 L 66 198 A 10 10 0 0 1 56 188 Z" />
+      <path d="M 127 128 Q 143 113 160 128 L 245 252 L 176 252 L 146 209 L 161 188 L 85 188 Z" />
+    </g>
+  </g>
+</svg>

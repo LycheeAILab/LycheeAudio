@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 408" width="1360" height="408" role="img" aria-labelledby="title desc">
+<title id="title">LycheeAudio · Set the scene. Direct every voice.</title>
+<desc id="desc">Two faces drawn in blue and coral contour lines speak across a shared sound wave.</desc>
+<defs>
+ <clipPath id="frame"><rect width="1360" height="408" rx="32"/></clipPath>
+ <linearGradient id="paper" x2="1" y2=".3"><stop stop-color="#f7faff"/><stop offset=".63" stop-color="#edf5ff"/><stop offset="1" stop-color="#fff1e9"/></linearGradient>
+ <linearGradient id="azure" x1="0" x2=".1" y1="0" y2="1"><stop stop-color="#4bcbff"/><stop offset=".42" stop-color="#1469f5"/><stop offset=".66" stop-color="#1c47d9"/><stop offset="1" stop-color="#81bfff"/></linearGradient>
+ <linearGradient id="peach" x1="0" x2=".1" y1="0" y2="1"><stop stop-color="#ffa76e"/><stop offset=".46" stop-color="#ff6e3e"/><stop offset=".81" stop-color="#f23f6a"/><stop offset="1" stop-color="#ffb570"/></linearGradient>
+ <linearGradient id="voice"><stop stop-color="#2068fa"/><stop offset=".47" stop-color="#7148dc"/><stop offset="1" stop-color="#f35754"/></linearGradient>
+ <linearGradient id="fade"><stop offset=".46" stop-color="black"/><stop offset=".62" stop-color="white"/></linearGradient><mask id="mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1360" height="408"><rect width="1360" height="408" fill="url(#fade)"/></mask>
+ <path id="left" d="M678 -166 C740 -75 871 -16 898 82 C906 111 908 127 899 149 C895 160 896 165 901 175 L923 206 Q928 215 916 219 L904 222 Q897 225 904 232 L911 239 Q914 244 903 248 Q913 252 907 259 L900 265 Q894 270 898 282 C905 308 893 318 868 320 L823 324 C781 327 802 384 844 462"/>
+ <path id="right" d="M621 -160 C739 -108 873 -33 895 88 C900 116 908 124 902 139 L897 150 Q893 158 904 175 L924 204 Q933 216 913 220 L904 222 Q896 224 906 234 L912 240 Q914 244 902 248 Q916 253 904 263 Q896 268 898 277 C902 299 904 316 869 319 L820 323 C773 329 792 388 835 462"/>
+</defs>
+<g clip-path="url(#frame)">
+ <rect width="1360" height="408" fill="url(#paper)"/>
+ <g mask="url(#mask)"><g stroke="url(#azure)" fill="none" stroke-width="2.3" transform="translate(0)"><use href="#left" x="0.0" transform="translate(0 0.00) translate(0 244) skewX(-3.0) translate(0 -244)" opacity="0.95"/>
+<use href="#left" x="-4.2" transform="translate(0 0.97) translate(0 244) skewX(-2.6) translate(0 -244)" opacity="0.93"/>
+<use href="#left" x="-8.4" transform="translate(0 1.94) translate(0 244) skewX(-2.3) translate(0 -244)" opacity="0.91"/>
+<use href="#left" x="-12.7" transform="translate(0 2.91) translate(0 244) skewX(-1.9) translate(0 -244)" opacity="0.89"/>
+<use href="#left" x="-17.1" transform="translate(0 3.88) translate(0 244) skewX(-1.6) translate(0 -244)" opacity="0.87"/>
+<use href="#left" x="-21.7" transform="translate(0 4.85) translate(0 244) skewX(-1.2) translate(0 -244)" opacity="0.84"/>
+<use href="#left" x="-26.4" transform="translate(0 5.82) translate(0 244) skewX(-0.9) translate(0 -244)" opacity="0.82"/>
+<use href="#left" x="-31.3" transform="translate(0 6.79) translate(0 244) skewX(-0.5) translate(0 -244)" opacity="0.80"/>
+<use href="#left" x="-36.5" transform="translate(0 7.76) translate(0 244) skewX(-0.1) translate(0 -244)" opacity="0.78"/>
+<use href="#left" x="-41.9" transform="translate(0 8.73) translate(0 244) skewX(0.2) translate(0 -244)" opacity="0.76"/>
+<use href="#left" x="-47.5" transform="translate(0 9.70) translate(0 244) skewX(0.6) translate(0 -244)" opacity="0.74"/>
+<use href="#left" x="-53.4" transform="translate(0 10.67) translate(0 244) skewX(0.9) translate(0 -244)" opacity="0.72"/>
+<use href="#left" x="-59.6" transform="translate(0 11.64) translate(0 244) skewX(1.3) translate(0 -244)" opacity="0.69"/>
+<use href="#left" x="-66.0" transform="translate(0 12.61) translate(0 244) skewX(1.6) translate(0 -244)" opacity="0.67"/>
+<use href="#left" x="-72.6" transform="translate(0 13.58) translate(0 244) skewX(2.0) translate(0 -244)" opacity="0.65"/>
+<use href="#left" x="-79.5" transform="translate(0 14.55) translate(0 244) skewX(2.4) translate(0 -244)" opacity="0.63"/>
+<use href="#left" x="-86.6" transform="translate(0 15.52) translate(0 244) skewX(2.7) translate(0 -244)" opacity="0.61"/>
+<use href="#left" x="-93.8" transform="translate(0 16.49) translate(0 244) skewX(3.1) translate(0 -244)" opacity="0.59"/>
+<use href="#left" x="-101.2" transform="translate(0 17.46) translate(0 244) skewX(3.4) translate(0 -244)" opacity="0.56"/>
+<use href="#left" x="-108.7" transform="translate(0 18.43) translate(0 244) skewX(3.8) translate(0 -244)" opacity="0.54"/>
+<use href="#left" x="-116.3" transform="translate(0 19.40) translate(0 244) skewX(4.1) translate(0 -244)" opacity="0.52"/>
+<use href="#left" x="-123.9" transform="translate(0 20.37) translate(0 244) skewX(4.5) translate(0 -244)" opacity="0.50"/>
+<use href="#left" x="-131.5" transform="translate(0 21.34) translate(0 244) skewX(4.9) translate(0 -244)" opacity="0.48"/>
+<use href="#left" x="-139.1" transform="translate(0 22.31) translate(0 244) skewX(5.2) translate(0 -244)" opacity="0.45"/>
+<use href="#left" x="-146.6" transform="translate(0 23.28) translate(0 244) skewX(5.6) translate(0 -244)" opacity="0.43"/>
+<use href="#left" x="-154.0" transform="translate(0 24.25) translate(0 244) skewX(5.9) translate(0 -244)" opacity="0.41"/>
+<use href="#left" x="-161.2" transform="translate(0 25.22) translate(0 244) skewX(6.3) translate(0 -244)" opacity="0.39"/>
+<use href="#left" x="-168.3" transform="translate(0 26.19) translate(0 244) skewX(6.6) translate(0 -244)" opacity="0.36"/>
+<use href="#left" x="-175.2" transform="translate(0 27.16) translate(0 244) skewX(7.0) translate(0 -244)" opacity="0.34"/>
+<use href="#left" x="-181.8" transform="translate(0 28.13) translate(0 244) skewX(7.4) translate(0 -244)" opacity="0.32"/>
+<use href="#left" x="-188.2" transform="translate(0 29.10) translate(0 244) skewX(7.7) translate(0 -244)" opacity="0.30"/>
+<use href="#left" x="-194.4" transform="translate(0 30.07) translate(0 244) skewX(8.1) translate(0 -244)" opacity="0.27"/>
+<use href="#left" x="-200.3" transform="translate(0 31.04) translate(0 244) skewX(8.4) translate(0 -244)" opacity="0.25"/>
+<use href="#left" x="-205.9" transform="translate(0 32.01) translate(0 244) skewX(8.8) translate(0 -244)" opacity="0.23"/>
+<use href="#left" x="-211.3" transform="translate(0 32.98) translate(0 244) skewX(9.1) translate(0 -244)" opacity="0.20"/>
+<use href="#left" x="-216.5" transform="translate(0 33.95) translate(0 244) skewX(9.5) translate(0 -244)" opacity="0.18"/>
+<use href="#left" x="-221.4" transform="translate(0 34.92) translate(0 244) skewX(9.9) translate(0 -244)" opacity="0.16"/>
+<use href="#left" x="-226.1" transform="translate(0 35.89) translate(0 244) skewX(10.2) translate(0 -244)" opacity="0.13"/>
+<use href="#left" x="-230.7" transform="translate(0 36.86) translate(0 244) skewX(10.6) translate(0 -244)" opacity="0.11"/>
+<use href="#left" x="-235.1" transform="translate(0 37.83) translate(0 244) skewX(10.9) translate(0 -244)" opacity="0.08"/>
+<use href="#left" x="-239.4" transform="translate(0 38.80) translate(0 244) skewX(11.3) translate(0 -244)" opacity="0.06"/>
+<use href="#left" x="-243.6" transform="translate(0 39.77) translate(0 244) skewX(11.6) translate(0 -244)" opacity="0.03"/>
+<use href="#left" x="-247.8" transform="translate(0 40.74) translate(0 244) skewX(12.0) translate(0 -244)" opacity="0.00"/></g></g>
+ <g stroke="url(#peach)" fill="none" stroke-width="2.3" transform="translate(2032 0) scale(-1 1)"><use href="#right" x="0.0" transform="translate(0 0.00) translate(0 244) skewX(4.0) translate(0 -244)" opacity="0.95"/>
+<use href="#right" x="-5.2" transform="translate(0 0.97) translate(0 244) skewX(4.4) translate(0 -244)" opacity="0.93"/>
+<use href="#right" x="-10.4" transform="translate(0 1.94) translate(0 244) skewX(4.7) translate(0 -244)" opacity="0.91"/>
+<use href="#right" x="-15.7" transform="translate(0 2.91) translate(0 244) skewX(5.1) translate(0 -244)" opacity="0.89"/>
+<use href="#right" x="-21.1" transform="translate(0 3.88) translate(0 244) skewX(5.4) translate(0 -244)" opacity="0.87"/>
+<use href="#right" x="-26.7" transform="translate(0 4.85) translate(0 244) skewX(5.8) translate(0 -244)" opacity="0.84"/>
+<use href="#right" x="-32.4" transform="translate(0 5.82) translate(0 244) skewX(6.1) translate(0 -244)" opacity="0.82"/>
+<use href="#right" x="-38.3" transform="translate(0 6.79) translate(0 244) skewX(6.5) translate(0 -244)" opacity="0.80"/>
+<use href="#right" x="-44.5" transform="translate(0 7.76) translate(0 244) skewX(6.9) translate(0 -244)" opacity="0.78"/>
+<use href="#right" x="-50.9" transform="translate(0 8.73) translate(0 244) skewX(7.2) translate(0 -244)" opacity="0.76"/>
+<use href="#right" x="-57.5" transform="translate(0 9.70) translate(0 244) skewX(7.6) translate(0 -244)" opacity="0.74"/>
+<use href="#right" x="-64.4" transform="translate(0 10.67) translate(0 244) skewX(7.9) translate(0 -244)" opacity="0.72"/>
+<use href="#right" x="-71.6" transform="translate(0 11.64) translate(0 244) skewX(8.3) translate(0 -244)" opacity="0.69"/>
+<use href="#right" x="-79.0" transform="translate(0 12.61) translate(0 244) skewX(8.6) translate(0 -244)" opacity="0.67"/>
+<use href="#right" x="-86.6" transform="translate(0 13.58) translate(0 244) skewX(9.0) translate(0 -244)" opacity="0.65"/>
+<use href="#right" x="-94.5" transform="translate(0 14.55) translate(0 244) skewX(9.4) translate(0 -244)" opacity="0.63"/>
+<use href="#right" x="-102.6" transform="translate(0 15.52) translate(0 244) skewX(9.7) translate(0 -244)" opacity="0.61"/>
+<use href="#right" x="-110.8" transform="translate(0 16.49) translate(0 244) skewX(10.1) translate(0 -244)" opacity="0.59"/>
+<use href="#right" x="-119.2" transform="translate(0 17.46) translate(0 244) skewX(10.4) translate(0 -244)" opacity="0.56"/>
+<use href="#right" x="-127.7" transform="translate(0 18.43) translate(0 244) skewX(10.8) translate(0 -244)" opacity="0.54"/>
+<use href="#right" x="-136.3" transform="translate(0 19.40) translate(0 244) skewX(11.1) translate(0 -244)" opacity="0.52"/>
+<use href="#right" x="-144.9" transform="translate(0 20.37) translate(0 244) skewX(11.5) translate(0 -244)" opacity="0.50"/>
+<use href="#right" x="-153.5" transform="translate(0 21.34) translate(0 244) skewX(11.9) translate(0 -244)" opacity="0.48"/>
+<use href="#right" x="-162.1" transform="translate(0 22.31) translate(0 244) skewX(12.2) translate(0 -244)" opacity="0.45"/>
+<use href="#right" x="-170.6" transform="translate(0 23.28) translate(0 244) skewX(12.6) translate(0 -244)" opacity="0.43"/>
+<use href="#right" x="-179.0" transform="translate(0 24.25) translate(0 244) skewX(12.9) translate(0 -244)" opacity="0.41"/>
+<use href="#right" x="-187.2" transform="translate(0 25.22) translate(0 244) skewX(13.3) translate(0 -244)" opacity="0.39"/>
+<use href="#right" x="-195.3" transform="translate(0 26.19) translate(0 244) skewX(13.6) translate(0 -244)" opacity="0.36"/>
+<use href="#right" x="-203.2" transform="translate(0 27.16) translate(0 244) skewX(14.0) translate(0 -244)" opacity="0.34"/>
+<use href="#right" x="-210.8" transform="translate(0 28.13) translate(0 244) skewX(14.4) translate(0 -244)" opacity="0.32"/>
+<use href="#right" x="-218.2" transform="translate(0 29.10) translate(0 244) skewX(14.7) translate(0 -244)" opacity="0.30"/>
+<use href="#right" x="-225.4" transform="translate(0 30.07) translate(0 244) skewX(15.1) translate(0 -244)" opacity="0.27"/>
+<use href="#right" x="-232.3" transform="translate(0 31.04) translate(0 244) skewX(15.4) translate(0 -244)" opacity="0.25"/>
+<use href="#right" x="-238.9" transform="translate(0 32.01) translate(0 244) skewX(15.8) translate(0 -244)" opacity="0.23"/>
+<use href="#right" x="-245.3" transform="translate(0 32.98) translate(0 244) skewX(16.1) translate(0 -244)" opacity="0.20"/>
+<use href="#right" x="-251.5" transform="translate(0 33.95) translate(0 244) skewX(16.5) translate(0 -244)" opacity="0.18"/>
+<use href="#right" x="-257.4" transform="translate(0 34.92) translate(0 244) skewX(16.9) translate(0 -244)" opacity="0.16"/>
+<use href="#right" x="-263.1" transform="translate(0 35.89) translate(0 244) skewX(17.2) translate(0 -244)" opacity="0.13"/>
+<use href="#right" x="-268.7" transform="translate(0 36.86) translate(0 244) skewX(17.6) translate(0 -244)" opacity="0.11"/>
+<use href="#right" x="-274.1" transform="translate(0 37.83) translate(0 244) skewX(17.9) translate(0 -244)" opacity="0.08"/>
+<use href="#right" x="-279.4" transform="translate(0 38.80) translate(0 244) skewX(18.3) translate(0 -244)" opacity="0.06"/>
+<use href="#right" x="-284.6" transform="translate(0 39.77) translate(0 244) skewX(18.6) translate(0 -244)" opacity="0.03"/>
+<use href="#right" x="-289.8" transform="translate(0 40.74) translate(0 244) skewX(19.0) translate(0 -244)" opacity="0.00"/></g>
+ <path d="M928.8 240.1v7.9M934.3 236.9v14.2M939.7 230.6v26.9M945.1 238.5v11.1M950.6 232.9v22.1M956.0 223.5v41.1M961.5 229.8v28.4M967.0 214.0v60.0M972.4 198.2v91.6M977.9 221.1v45.8M983.3 229.8v28.4M988.8 224.3v39.5M994.2 234.5v19.0M999.6 239.3v9.5M1005.1 232.2v23.7M1010.5 237.7v12.6M1016.0 240.8v6.3M1021.5 237.7v12.6M1026.9 232.9v22.1M1032.3 235.3v17.4M1037.8 225.8v36.3M1043.3 215.6v56.9M1048.7 229.0v30.0M1054.2 204.5v79.0M1059.6 217.9v52.1M1065.0 232.2v23.7M1070.5 225.0v37.9M1076.0 233.7v20.5M1081.4 237.7v12.6M1086.8 230.6v26.9M1092.3 240.1v7.9M1097.8 236.9v14.2M1103.2 240.8v6.3" stroke="url(#voice)" stroke-linecap="round" stroke-width="3.5"/>
+
+ <g font-family="Inter,'Helvetica Neue',Arial,sans-serif">
+  <g transform="translate(68 65) scale(.1171875)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="la-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E4A8F" />
+      <stop offset="100%" stop-color="#0F254A" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="108" fill="url(#la-icon-grad)" />
+  <g transform="translate(97, 66) scale(1.505)" fill="#FFFFFF">
+    <g transform="scale(0.88, 1)">
+      <path d="M 56 0 A 52 52 0 0 0 0 52 L 0 200 A 50 50 0 0 0 50 252 L 96 252 L 144 198 L 66 198 A 10 10 0 0 1 56 188 Z" />
+      <path d="M 127 128 Q 143 113 160 128 L 245 252 L 176 252 L 146 209 L 161 188 L 85 188 Z" />
+    </g>
+  </g>
+</svg></g>
+  <text x="144" y="105" font-size="30" fill="#19315e" font-weight="600" letter-spacing="-1.1">LycheeAILab</text>
+  <text x="61" y="238" font-size="111" font-weight="700" letter-spacing="-6" fill="#0c1b38">Lychee<tspan dx="6" font-weight="400" fill="#176de7">Audio</tspan></text>
+  <text x="69" y="318" font-size="36" font-weight="400" letter-spacing="-1" fill="#2e4468">Set the scene. Direct every voice.</text>
+ </g>
+</g></svg>
