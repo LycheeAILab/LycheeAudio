@@ -1,0 +1,25 @@
+# Local model assets and generated audio
+/models/
+/weights/
+/checkpoints/
+/outputs/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.wav
+*.zip
+.env
+
+# Python and build tools
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/

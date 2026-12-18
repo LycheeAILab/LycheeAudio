@@ -21,7 +21,7 @@
 
 ## News
 
-- **2026.12.18** &nbsp; Five [Mandarin demos](#audio-demos) and prompts are live. Weights and inference code are not included.
+- **2026.12.18** &nbsp; We released the [model and inference code](#inference) and five [two-speaker demos](#audio-demos) with their original prompts.
 
 ## Model Overview
 
@@ -42,7 +42,7 @@
 
 ## Audio Demos
 
-Select a title or play icon to open the MP3. Expand any excerpt to read the full Chinese prompt.
+Click a waveform to play the audio. Expand the prompt on the right to read the full input.
 
 <table>
   <thead>
@@ -53,58 +53,91 @@ Select a title or play icon to open the MP3. Expand any excerpt to read the full
   </thead>
   <tbody>
     <tr>
-      <td align="center" valign="top">
-        <strong><a href="https://lycheeailab.github.io/LycheeAudio/audio/chives.mp3">A family joke</a></strong><br>
-        <a href="https://lycheeailab.github.io/LycheeAudio/audio/chives.mp3"><picture>
-          <source media="(max-width: 600px)" srcset="figures/audio/chives.small.svg">
-          <img src="figures/audio/chives.svg" width="204" alt="Play A family joke · 0:16">
-        </picture></a><br>
-        <sub>3 speakers</sub>
+      <td align="center" valign="middle">
+        <a href="https://lycheeailab.github.io/LycheeAudio/audio/backstage.mp3"><picture>
+          <source media="(max-width: 600px)" srcset="figures/audio/backstage.small.svg">
+          <img src="figures/audio/backstage.svg" width="204" alt="Play sample 0191 · 0:18">
+        </picture></a>
       </td>
       <td valign="top">
-        <div lang="zh-CN"><strong>辗迟_青年：</strong>他忽然眨眨眼，嘴角微微上扬，一本正经地压低声音，用平直的语调抛出一个俏皮的玩笑。<br>“你牙上有韭菜。”</div>
+        <div lang="zh-CN"><strong>阿华_儿童：</strong>阿华抓住大师兄的衣袖，带着哭腔急切地恳求，语速飞快，生怕对方听不清。<br>“大师兄，快拉我上去啊，我还要上台唱戏啊。”</div>
         <details>
-          <summary>Full prompt · 0131</summary>
-          <p lang="zh-CN">背景：温馨的家庭客厅内，母亲伤感地诉说着遗憾，儿子用玩笑化解悲伤，气氛由沉重转为轻快，父亲在一旁欣慰地看着。<br>
+          <summary>Full prompt · 0191</summary>
+          <p lang="zh-CN">背景：昏暗的戏班休息室内，年幼的阿华刚从噩梦中惊醒，呼吸急促，眼神涣散。大师兄坐在床边，一只手轻拍他的后背，试图将他从恐惧中拉回现实。窗外隐约传来前台的锣鼓声，与屋内的寂静形成对比。<br>
 <br>
-辗迟母亲_中年：中年女性，音色温暖，气声较重，标准普通话，带宠溺语气。<br>
-辗迟_青年：青年男性，音色清亮温暖，标准普通话，语速适中，富有弹性。<br>
-爸爸_中年：中年男性，音色浑厚温暖，富有磁性，标准普通话，语速缓慢。<br>
+阿华_儿童：男童，约七八岁，声音尖细清亮，惊恐时音调急剧上扬，哭腔明显，语速快。<br>
+大师兄_青年：青年男性，约二十出头，声音温暖浑厚，沉稳有力，安抚时语速平缓，带气声。<br>
 <br>
-辗迟母亲_中年：<br>
-她垂下眼帘，声音轻得几乎像叹息，气声裹着哽咽，缓慢而无力地诉说着，仿佛每个字都带着自责。<br>
-“也没能让你亲眼看到妈的样子。”<br>
+阿华_儿童：<br>
+阿华猛地从床上坐起，眼睛圆睁，仿佛还在坠落中，他用尖利的声音急促地呼喊，带着强烈的回声。<br>
+“我又摔下去了！”<br>
 <br>
-辗迟_青年：<br>
-他凝视着母亲，目光温柔而坚定，声音清亮平稳，带着安抚的暖意，缓缓说道。<br>
-“妈，我现在才看得无比清晰。”<br>
+阿华_儿童：<br>
+阿华蜷缩着身子，声音低沉哽咽，断断续续地吐字，眼中含泪，满是委屈与恐惧。<br>
+“这次回去，师傅一定要打死我啊。”<br>
 <br>
-辗迟_青年：<br>
-他忽然眨眨眼，嘴角微微上扬，一本正经地压低声音，用平直的语调抛出一个俏皮的玩笑。<br>
-“你牙上有韭菜。”<br>
+大师兄_青年：<br>
+大师兄俯身靠近床边，语气沉稳而坚定，仿佛要穿透黑暗，给阿华传递力量。<br>
+“不用怕，大师兄一定把你拉上来，抓紧了。”<br>
 <br>
-辗迟母亲_中年：<br>
-她先是一愣，随即忍不住笑出声，鼻音轻哼，语气带着宠溺和无奈，像在责备又像在纵容。<br>
-“嗯，臭小子，这你也能听得见？”<br>
+阿华_儿童：<br>
+阿华抓住大师兄的衣袖，带着哭腔急切地恳求，语速飞快，生怕对方听不清。<br>
+“大师兄，快拉我上去啊，我还要上台唱戏啊。”<br>
 <br>
-辗迟_青年：<br>
-他得意地挑了挑眉，语速轻快，声音里满是笑意，尾音上扬，带着调皮的孩子气。<br>
-“不用听啊，闻就闻到了。”<br>
+大师兄_青年：<br>
+大师兄轻轻将阿华搂入怀中，声音温柔得像哄婴儿入睡，气声明显，试图平复他的情绪。<br>
+“阿华，你回到台上了，你没事，放心吧！”<br>
 <br>
-爸爸_中年：<br>
-他站在一旁，看着母子俩的互动，鼻音轻应，声音浑厚而缓慢，带着欣慰和感慨，仿佛在回忆什么。<br>
-“嗯，这回更像了。”</p>
+大师兄_青年：<br>
+大师兄松开阿华，目光明亮，语气转为轻快，带着鼓励的笑意，仿佛一切阴霾都已散去。<br>
+“咱们哥俩继续唱下去吧！”</p>
         </details>
       </td>
     </tr>
     <tr>
-      <td align="center" valign="top">
-        <strong><a href="https://lycheeailab.github.io/LycheeAudio/audio/umbrella.mp3">Just an umbrella</a></strong><br>
+      <td align="center" valign="middle">
+        <a href="https://lycheeailab.github.io/LycheeAudio/audio/0524.mp3"><picture>
+          <source media="(max-width: 600px)" srcset="figures/audio/0524.small.svg">
+          <img src="figures/audio/0524.svg" width="204" alt="Play sample 0524 · 0:13">
+        </picture></a>
+      </td>
+      <td valign="top">
+        <div lang="zh-CN"><strong>云飞_青年：</strong>云飞低垂眼帘，声音低沉而坚定，缓慢地吐出这句话，透露出三年的隐忍。<br>“我装了三年的傻子。”</div>
+        <details>
+          <summary>Full prompt · 0524</summary>
+          <p lang="zh-CN">背景：僻静的柴房内，光线昏暗，干草堆旁，云飞与老者对峙而立。云飞刚伪装成柴夫被揭穿，空气中弥漫着紧张与压抑。远处隐约传来悲伤的背景音乐，更添沉重。<br>
+<br>
+云飞_青年：青年男性，音色低沉，语速缓慢，带有压抑的悲痛与坚定。<br>
+老者_中年：中年男性，音色沙哑，语速平稳，语气带有推断与肯定。<br>
+<br>
+云飞_青年：<br>
+旁白响起，云飞的声音低沉而缓慢，带着沉重的悲痛与遗憾，仿佛在回忆中挣扎。<br>
+“没想到出师未捷已死在石少峰的手下。”<br>
+<br>
+老者_中年：<br>
+老者目光锐利，盯着云飞，沙哑的声音平稳地陈述，带着一丝推断的意味。<br>
+“你给石少峰做柴夫。”<br>
+<br>
+老者_中年：<br>
+老者语气转为肯定，沙哑而有力，仿佛看穿了一切，直指云飞的真实目的。<br>
+“就是为了找机会给你哥哥报仇。”<br>
+<br>
+云飞_青年：<br>
+云飞低垂眼帘，声音低沉而坚定，缓慢地吐出这句话，透露出三年的隐忍。<br>
+“我装了三年的傻子。”<br>
+<br>
+云飞_青年：<br>
+云飞抬起头，目光坚毅，声音坚实有力，低沉的音调中充满决心。<br>
+“就是要等这个机会。”</p>
+        </details>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" valign="middle">
         <a href="https://lycheeailab.github.io/LycheeAudio/audio/umbrella.mp3"><picture>
           <source media="(max-width: 600px)" srcset="figures/audio/umbrella.small.svg">
-          <img src="figures/audio/umbrella.svg" width="204" alt="Play Just an umbrella · 0:14">
-        </picture></a><br>
-        <sub>2 speakers</sub>
+          <img src="figures/audio/umbrella.svg" width="204" alt="Play sample 0041 · 0:14">
+        </picture></a>
       </td>
       <td valign="top">
         <div lang="zh-CN"><strong>小薇_青年：</strong>小薇被撞见，心头一紧，声音不自觉地拔高，带着颤抖，急于撇清关系，结结巴巴地开口，眼神闪躲。<br>“啊，他他是来接我的，来接我。”</div>
@@ -134,51 +167,11 @@ Select a title or play icon to open the MP3. Expand any excerpt to read the full
       </td>
     </tr>
     <tr>
-      <td align="center" valign="top">
-        <strong><a href="https://lycheeailab.github.io/LycheeAudio/audio/hospital.mp3">At the bedside</a></strong><br>
-        <a href="https://lycheeailab.github.io/LycheeAudio/audio/hospital.mp3"><picture>
-          <source media="(max-width: 600px)" srcset="figures/audio/hospital.small.svg">
-          <img src="figures/audio/hospital.svg" width="204" alt="Play At the bedside · 0:17">
-        </picture></a><br>
-        <sub>4 speakers</sub>
-      </td>
-      <td valign="top">
-        <div lang="zh-CN"><strong>佳莉_青年：</strong>佳莉躺在病床上，费力地睁开眼，用虚弱沙哑的声音缓慢地开口，气若游丝。<br>“若珊，谢谢你救了我。”</div>
-        <details>
-          <summary>Full prompt · 0203</summary>
-          <p lang="zh-CN">背景：安静的医院病房内，阳光透过窗帘洒落，病床上的佳莉刚苏醒，医生和几位朋友围在床边，气氛凝重而关切。<br>
-<br>
-医生_中年：中年女性，声音沉稳清晰，语速平缓，带有专业医护人员的口吻。<br>
-佳莉_青年：青年女性，声音虚弱沙哑，带有气声，语速缓慢断续。<br>
-若珊_青年：青年女性，声音柔和清晰，语速舒缓，充满安慰意味。<br>
-女友人_青年：青年女性，声音圆润，语调平缓，带有感慨。<br>
-<br>
-医生_中年：<br>
-医生站在病床前，目光扫过众人，语气平稳而专业，带着不容置疑的叮嘱。<br>
-“他刚醒过来，你们不要跟他说太多的话。”<br>
-<br>
-佳莉_青年：<br>
-佳莉躺在病床上，费力地睁开眼，用虚弱沙哑的声音缓慢地开口，气若游丝。<br>
-“若珊，谢谢你救了我。”<br>
-<br>
-若珊_青年：<br>
-若珊俯身靠近佳莉，目光温柔，语气轻柔而坚定，试图给她力量。<br>
-“幸亏你打电话给我，是你自己救了自己。”<br>
-<br>
-女友人_青年：<br>
-女友人站在一旁，看着佳莉，声音中带着一丝叹息，语气平缓而感慨。<br>
-“佳莉是我们这帮朋友当中最坚强的一个。”</p>
-        </details>
-      </td>
-    </tr>
-    <tr>
-      <td align="center" valign="top">
-        <strong><a href="https://lycheeailab.github.io/LycheeAudio/audio/family-argument.mp3">The last word</a></strong><br>
+      <td align="center" valign="middle">
         <a href="https://lycheeailab.github.io/LycheeAudio/audio/family-argument.mp3"><picture>
           <source media="(max-width: 600px)" srcset="figures/audio/family-argument.small.svg">
-          <img src="figures/audio/family-argument.svg" width="204" alt="Play The last word · 0:26">
-        </picture></a><br>
-        <sub>2 speakers</sub>
+          <img src="figures/audio/family-argument.svg" width="204" alt="Play sample 0011 · 0:26">
+        </picture></a>
       </td>
       <td valign="top">
         <div lang="zh-CN"><strong>母亲_中年：</strong>母亲别过脸去，从鼻腔发出一声冷哼，声音压抑而平直，带着赌气的意味。<br>“哼，成、成、成。”</div>
@@ -220,72 +213,87 @@ Select a title or play icon to open the MP3. Expand any excerpt to read the full
       </td>
     </tr>
     <tr>
-      <td align="center" valign="top">
-        <strong><a href="https://lycheeailab.github.io/LycheeAudio/audio/backstage.mp3">Backstage</a></strong><br>
-        <a href="https://lycheeailab.github.io/LycheeAudio/audio/backstage.mp3"><picture>
-          <source media="(max-width: 600px)" srcset="figures/audio/backstage.small.svg">
-          <img src="figures/audio/backstage.svg" width="204" alt="Play Backstage · 0:18">
-        </picture></a><br>
-        <sub>2 speakers</sub>
+      <td align="center" valign="middle">
+        <a href="https://lycheeailab.github.io/LycheeAudio/audio/0010.mp3"><picture>
+          <source media="(max-width: 600px)" srcset="figures/audio/0010.small.svg">
+          <img src="figures/audio/0010.svg" width="204" alt="Play sample 0010 · 0:24">
+        </picture></a>
       </td>
       <td valign="top">
-        <div lang="zh-CN"><strong>阿华_儿童：</strong>阿华抓住大师兄的衣袖，带着哭腔急切地恳求，语速飞快，生怕对方听不清。<br>“大师兄，快拉我上去啊，我还要上台唱戏啊。”</div>
+        <div lang="zh-CN"><strong>女反派_青年：</strong>她深吸一口气，声音变得机械而平稳，逐字报出坐标，仿佛在宣读文件。<br>“坐标是，天零三、地幺幺、人三幺二。”</div>
         <details>
-          <summary>Full prompt · 0191</summary>
-          <p lang="zh-CN">背景：昏暗的戏班休息室内，年幼的阿华刚从噩梦中惊醒，呼吸急促，眼神涣散。大师兄坐在床边，一只手轻拍他的后背，试图将他从恐惧中拉回现实。窗外隐约传来前台的锣鼓声，与屋内的寂静形成对比。<br>
+          <summary>Full prompt · 0010</summary>
+          <p lang="zh-CN">背景：一间宽敞的机密办公室内，灯光冷白，墙上挂着大型地图。女下属站在办公桌前，将军坐在桌后，气氛严肃。背景音乐低回，空间带有回响。<br>
 <br>
-阿华_儿童：男童，约七八岁，声音尖细清亮，惊恐时音调急剧上扬，哭腔明显，语速快。<br>
-大师兄_青年：青年男性，约二十出头，声音温暖浑厚，沉稳有力，安抚时语速平缓，带气声。<br>
+女反派_青年：青年女性，音色清脆，略带紧张，语速急促，音高较高。<br>
+将军_中年：中年男性，音色浑厚，语速缓慢沉稳，音调低沉，语气不容置喙。<br>
 <br>
-阿华_儿童：<br>
-阿华猛地从床上坐起，眼睛圆睁，仿佛还在坠落中，他用尖利的声音急促地呼喊，带着强烈的回声。<br>
-“我又摔下去了！”<br>
+女反派_青年：<br>
+她站在桌前，双手微微握拳，急切地辩解，试图推卸责任，声音带着委屈。<br>
+“将军，刚才我不是有意的，他们根本就是心猿意马，心不在焉。”<br>
 <br>
-阿华_儿童：<br>
-阿华蜷缩着身子，声音低沉哽咽，断断续续地吐字，眼中含泪，满是委屈与恐惧。<br>
-“这次回去，师傅一定要打死我啊。”<br>
+将军_中年：<br>
+他眉头微皱，抬手打断她，语气低沉而果断，透出不耐烦。<br>
+“行了，你不必多说。”<br>
 <br>
-大师兄_青年：<br>
-大师兄俯身靠近床边，语气沉稳而坚定，仿佛要穿透黑暗，给阿华传递力量。<br>
-“不用怕，大师兄一定把你拉上来，抓紧了。”<br>
+将军_中年：<br>
+他目光锐利，直视她，语气冷静而直接，下达命令。<br>
+“去把三组密码报出来。”<br>
 <br>
-阿华_儿童：<br>
-阿华抓住大师兄的衣袖，带着哭腔急切地恳求，语速飞快，生怕对方听不清。<br>
-“大师兄，快拉我上去啊，我还要上台唱戏啊。”<br>
+女反派_青年：<br>
+她深吸一口气，声音变得机械而平稳，逐字报出坐标，仿佛在宣读文件。<br>
+“坐标是，天零三、地幺幺、人三幺二。”<br>
 <br>
-大师兄_青年：<br>
-大师兄轻轻将阿华搂入怀中，声音温柔得像哄婴儿入睡，气声明显，试图平复他的情绪。<br>
-“阿华，你回到台上了，你没事，放心吧！”<br>
-<br>
-大师兄_青年：<br>
-大师兄松开阿华，目光明亮，语气转为轻快，带着鼓励的笑意，仿佛一切阴霾都已散去。<br>
-“咱们哥俩继续唱下去吧！”</p>
+将军_中年：<br>
+他微微点头，目光专注，缓慢而清晰地重复坐标，确认信息。<br>
+“天零三，地幺幺，人三幺二。”</p>
         </details>
       </td>
     </tr>
   </tbody>
 </table>
 
-## Prompt Examples
+## Inference
 
-### The last train · Two speakers
+**Model weights are not included.** Local inference requires three compatible safetensors files. The audio checkpoint contains the transformer and connector, the packed Gemma encoder includes the tokenizer and audio projection, and the audio VAE file contains the decoder and vocoder.
 
-> The last train pulls in as Ning and Chuan meet on the platform. Ning has a low, warm female voice. Chuan has a bright male voice and is slightly out of breath.
->
-> **Ning** teases him, stretching out the last word. “You’re late again.”<br>**Chuan** jumps in, delighted. “You waited?”<br>**Ning** gives a short laugh and answers lightly. “I always do.”
+Use Python 3.12 and a PyTorch build for your device. From the repository root, run the following with your local file paths. The [input file](examples/0191.txt) contains the full prompt for demo 0191.
 
-In the second take, Ning takes a breath and waits a beat before saying *“I always do.”* The words stay the same, but the joke becomes a goodbye.
+```bash
+python -m pip install .
+python infer.py \
+  --checkpoint models/audio.safetensors \
+  --text-encoder models/text_encoder.safetensors \
+  --audio-vae models/audio_vae.safetensors \
+  --prompt-file examples/0191.txt --duration 18.32 --output dialogue.wav
+```
 
-[An old joke](https://lycheeailab.github.io/LycheeAudio/#last-train)　·　[A goodbye](https://lycheeailab.github.io/LycheeAudio/#last-train/2)
+For a single prompt, use [`infer()`](lychee_audio/model.py). For multiple prompts, load [`LycheeAudio`](lychee_audio/model.py) once and call `generate()` for each conversation.
 
 <details>
-<summary><strong>On air · Three speakers</strong></summary>
+<summary>Python API and sampling options</summary>
 
-> Two hosts are in a radio studio. Jo has a clear, high female voice. Max has a smooth baritone. The producer, Rae, has a low, slightly raspy female voice.
->
-> **Jo** asks casually, mid-yawn. “Are we live?”<br>**Max** replies slowly, sounding certain. “In five seconds.”<br>After a long beat, **Rae** delivers the news in a perfectly flat voice. “You’ve been live for a minute.”
+```python
+from pathlib import Path
+from lychee_audio import LycheeAudio, ModelPaths, save_wav
 
-[Deadpan](https://lycheeailab.github.io/LycheeAudio/#on-air)　·　[Panic](https://lycheeailab.github.io/LycheeAudio/#on-air/2)
+paths = ModelPaths(
+    checkpoint="models/audio.safetensors",
+    text_encoder="models/text_encoder.safetensors",
+    audio_vae="models/audio_vae.safetensors",
+)
+model = LycheeAudio(paths, device="cuda:0")
+prompt = Path("examples/0191.txt").read_text(encoding="utf-8")
+audio = model.generate(prompt, duration=18.32, steps=32, cfg=2.0, seed=44)
+save_wav(audio, "output.wav")
+```
+
+- Pass one complete prompt with `--prompt` or `--prompt-file`. The duration is in seconds.
+- Defaults are 32 Euler steps, CFG 2.0 and seed 44. Set `--cfg 1` to skip the empty-prompt pass.
+- Use `--check` with just the three model paths to check keys and shapes on CPU. Use `--device cpu` for CPU inference. The default device is `cuda:0`.
+- [Audio transformer](lychee_audio/_core/transformer.py) · [Text conditioning](lychee_audio/conditioning.py) · [Weight loading](lychee_audio/weights.py)
+
+Run the [offline tests](tests/test_inference.py) with `python -m pip install ".[test]"` and `python -m pytest`. They use small random models to verify the inference path. Speech quality depends on the trained weights.
 
 </details>
 

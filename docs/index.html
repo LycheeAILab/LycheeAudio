@@ -2,73 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Direct multi-speaker dialogue in natural language with LycheeAudio. Explore scenes and compare the cues for each line.">
-  <title>LycheeAudio · LycheeAILab</title>
-  <link rel="icon" href="assets/lychee-audio-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="examples.js"></script>
-  <script defer src="recordings.js"></script>
-  <script defer src="demo.js"></script>
+  <title>LycheeAudio</title>
+  <link rel="canonical" href="https://github.com/LycheeAILab/LycheeAudio#audio-demos">
+  <meta http-equiv="refresh" content="0; url=https://github.com/LycheeAILab/LycheeAudio#audio-demos">
 </head>
 <body>
-  <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
-    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5v-.5A1.5 1.5 0 0 0 14.5 3h-10A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
-    <symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.6a1.5 1.5 0 0 1 2.3-1.3l12 7.4a1.52 1.52 0 0 1 0 2.6l-12 7.4A1.5 1.5 0 0 1 6 19.4z"/></symbol>
-    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" stroke-linecap="butt" d="M7 4v16M17 4v16"/></symbol>
-    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
-  </svg>
-  <header>
-    <nav class="wrap">
-      <a class="brand" href="https://github.com/LycheeAILab/LycheeAudio"><img width="34" height="34" src="assets/lychee-audio-icon.svg" alt=""><b>Lychee<span>Audio</span></b></a>
-      <a id="architecture" href="https://github.com/LycheeAILab/LycheeAudio/blob/main/ARCHITECTURE.md"><span data-t="Architecture|模型架构"></span> <svg><use href="#out"/></svg></a>
-      <a class="repo" href="https://github.com/LycheeAILab/LycheeAudio">GitHub <svg><use href="#out"/></svg></a>
-      <button type="button" id="language" lang="zh-Hans">简体中文</button>
-    </nav>
-    <div class="hero wrap">
-      <div class="art" aria-hidden="true"><img src="assets/lycheeaudio.svg" alt=""></div>
-      <h1><span data-t="Set the scene.|写下场景，"></span> <em data-t="Direct every voice.|导演每个声音。"></em></h1>
-      <p data-t="Multi-speaker text-to-speech from a single prompt.|用一段自然语言提示词，生成整场多人对白。"></p>
-    </div>
-  </header>
-  <main class="wrap">
-    <noscript>This demo needs JavaScript. <a href="https://github.com/LycheeAILab/LycheeAudio">Read the examples on GitHub.</a></noscript>
-    <div class="switcher" hidden>
-      <button id="sound" type="button" data-t="Audio demos|音频示例"></button>
-      <button id="text" type="button" data-t="Prompt examples|提示词示例"></button>
-    </div>
-    <section class="workspace">
-      <aside>
-        <h2 id="collection"></h2>
-        <div id="scenes"></div>
-      </aside>
-      <article>
-        <div id="scene-heading">
-          <h2 id="title"></h2>
-          <div id="takes" role="group"></div>
-        </div>
-        <section id="player" hidden>
-          <audio preload="metadata"></audio>
-          <button type="button" id="play"><svg><use href="#triangle"/></svg></button>
-          <div class="timeline">
-            <div class="track"><svg id="waveform" viewBox="0 0 600 50" aria-hidden="true" preserveAspectRatio="none"></svg><input id="seek" type="range" min="0" max="100" value="0" step="0.05"></div>
-            <div class="times"><span id="now">0:00</span><span id="end"></span></div>
-          </div>
-        </section>
-        <p id="error" role="alert" hidden></p>
-        <p id="note"></p>
-        <div id="script"></div>
-        <div class="actions">
-          <button type="button" id="copyButton"><svg><use href="#copy"/></svg><span></span></button>
-          <a id="open" href="https://lab.lycheeai.com.cn/lychee-audio#online" target="_blank" rel="noopener noreferrer"><span data-t="Open LycheeAudio Online|打开在线工作台"></span> <svg><use href="#out"/></svg></a>
-          <a id="file" hidden><span data-t="Audio file|原始音频"></span> <svg><use href="#out"/></svg></a>
-        </div>
-        <p id="hint" aria-live="polite"></p>
-      </article>
-    </section>
-  </main>
-  <footer class="wrap"><a href="https://github.com/LycheeAILab">LycheeAILab</a><span data-t="Preview release · Model weights are not included.|预览版 · 暂未提供模型权重。"></span></footer>
+  <a href="https://github.com/LycheeAILab/LycheeAudio#audio-demos">LycheeAudio · Audio Demos</a>
 </body>
 </html>

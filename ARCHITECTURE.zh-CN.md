@@ -56,7 +56,7 @@ $$
 
 ## 3. 引导采样与波形解码
 
-采样从高斯噪声 $x_0$ 开始，沿 LTX-2 的噪声调度执行 $K$ 次迭代。固定当前状态 $x_i$，记场景提示词对应的预测为 $v_p=v_\theta(x_i,\sigma_i,c_p)$，空提示词对应的预测为 $v_{\varnothing}$。设无分类器引导（CFG）系数为 $w$，则引导后的速度场和欧拉更新分别为
+采样从高斯噪声 $x_0$ 开始，沿[平移后的噪声调度曲线](lychee_audio/_core/schedule.py)执行 $K$ 次迭代，噪声水平从 $\sigma_0 \approx 1$ 降至 $\sigma_K=0$。固定当前状态 $x_i$，记场景提示词对应的预测为 $v_p=v_\theta(x_i,\sigma_i,c_p)$，空提示词对应的预测为 $v_{\varnothing}$。设无分类器引导（CFG）系数为 $w$，则引导后的速度场和欧拉更新分别为
 
 $$
 \begin{gathered}
@@ -71,4 +71,4 @@ $$
 
 ## 发布范围与致谢
 
-LycheeAudio 使用 Google DeepMind 的 [Gemma](https://github.com/google-deepmind/gemma) 文本编码器。本次预览包含架构说明、[音频示例及对应提示词](README.zh-CN.md#音频示例)，暂不提供模型权重及推理代码。
+LycheeAudio 使用 Google DeepMind 的 [Gemma](https://github.com/google-deepmind/gemma) 文本编码器。仓库提供[音频 Transformer](lychee_audio/_core/transformer.py)、[推理流程](lychee_audio/model.py)和[使用说明](README.zh-CN.md#推理)，暂不包含模型权重。

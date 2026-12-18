@@ -56,7 +56,7 @@ A timestep-modulated LayerNorm and a final projection $W_{\mathrm{out}}$ map $h_
 
 ## 3. Guided sampling and decoding
 
-Starting from Gaussian noise $x_0$, the sampler follows an LTX-2 noise schedule over $K$ steps. For a fixed state $x_i$, define $v_p=v_\theta(x_i,\sigma_i,c_p)$ and let $v_{\varnothing}$ denote the corresponding prediction for the empty prompt. Classifier-free guidance (CFG) with scale $w$ and an Euler update give
+Starting from Gaussian noise $x_0$, the sampler follows a [shifted noise schedule](lychee_audio/_core/schedule.py) from $\sigma_0 \approx 1$ to $\sigma_K=0$ over $K$ steps. For a fixed state $x_i$, define $v_p=v_\theta(x_i,\sigma_i,c_p)$ and let $v_{\varnothing}$ denote the corresponding prediction for the empty prompt. Classifier-free guidance (CFG) with scale $w$ and an Euler update give
 
 $$
 \begin{gathered}
@@ -71,4 +71,4 @@ The final sequence $x_K$ is reshaped to $z \in \mathbb{R}^{C\times T\times F}$. 
 
 ## Scope and credits
 
-LycheeAudio uses Google DeepMind’s [Gemma](https://github.com/google-deepmind/gemma) text encoder. This preview includes architecture notes, [audio demos and their prompts](README.md#audio-demos). Model weights and inference code are not included.
+LycheeAudio uses Google DeepMind’s [Gemma](https://github.com/google-deepmind/gemma) text encoder. See the [audio transformer](lychee_audio/_core/transformer.py), [inference loop](lychee_audio/model.py) and [usage instructions](README.md#inference). Model weights are not included.
