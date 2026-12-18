@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 370" width="496" height="370" role="img" aria-labelledby="title"><title id="title">LycheeAudio 推理总览</title><defs><marker id="tip" orient="auto" markerWidth="5.2" markerHeight="5.2" viewBox="0 0 10 10" refX="9.3" refY="5"><path d="M0 0L10 5L0 10L2.4 5Z" fill="#344860"/></marker></defs>
+<rect width="496" height="370" fill="#fff" rx="8"/>
+<g font-family="Inter,Helvetica,Arial,'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">
+<text x="106" y="26" font-size="21" font-weight="600" fill="#4e6177" >场景提示词</text>
+<rect x="20" y="41" width="13" height="19" rx="1.8" fill="#4782cd" stroke="#4782cd" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="38" y="41" width="13" height="19" rx="1.8" fill="#4782cd" stroke="#4782cd" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="56" y="41" width="13" height="19" rx="1.8" fill="#4782cd" stroke="#4782cd" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="80" y="41" width="13" height="19" rx="1.8" fill="#ae7fce" stroke="#ae7fce" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="98" y="41" width="13" height="19" rx="1.8" fill="#ae7fce" stroke="#ae7fce" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="116" y="41" width="13" height="19" rx="1.8" fill="#ae7fce" stroke="#ae7fce" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="140" y="41" width="13" height="19" rx="1.8" fill="#e29d41" stroke="#e29d41" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="158" y="41" width="13" height="19" rx="1.8" fill="#e29d41" stroke="#e29d41" stroke-width="1.8" fill-opacity=".25"/>
+<rect x="176" y="41" width="13" height="19" rx="1.8" fill="#e29d41" stroke="#e29d41" stroke-width="1.8" fill-opacity=".25"/>
+<path d="M106 61v27" fill="none" stroke="#344860" stroke-width="2.2" marker-end="url(#tip)"/>
+<rect x="11" y="89" width="190" height="42" rx="5" fill="#e5f0ff" stroke="#2866af" stroke-width="1.8" />
+<text x="106" y="116.65" font-size="19" font-weight="600" fill="#182c44" >Gemma 编码器</text>
+<path d="M106 132v30" fill="none" stroke="#344860" stroke-width="2.2" marker-end="url(#tip)"/>
+<rect x="11" y="163.5" width="190" height="43" rx="5" fill="#e5f0ff" stroke="#2866af" stroke-width="1.8" />
+<text x="106" y="191.65" font-size="19" font-weight="600" fill="#182c44" >音频投影</text>
+<path d="M106 207v20" fill="none" stroke="#344860" stroke-width="2.2" marker-end="url(#tip)"/>
+<rect x="11" y="228" width="190" height="44" rx="5" fill="#e5f0ff" stroke="#2866af" stroke-width="1.8" />
+<text x="106" y="256.65" font-size="19" font-weight="600" fill="#182c44" >音频连接器</text>
+<text x="355" y="26" font-size="21" font-weight="600" fill="#4e6177" >高斯噪声</text>
+<path fill="#506583" opacity="0.11" d="M273 56.5h4.35v5.1h-4.35ZM277.85 40h4.35v5.1h-4.35ZM282.71 45.5h4.35v5.1h-4.35ZM292.41 56.5h4.35v5.1h-4.35ZM297.26 45.5h4.35v5.1h-4.35ZM302.12 40h4.35v5.1h-4.35ZM302.12 45.5h4.35v5.1h-4.35ZM306.97 56.5h4.35v5.1h-4.35ZM311.82 51h4.35v5.1h-4.35ZM321.53 45.5h4.35v5.1h-4.35ZM321.53 51h4.35v5.1h-4.35ZM326.38 45.5h4.35v5.1h-4.35ZM326.38 51h4.35v5.1h-4.35ZM331.24 51h4.35v5.1h-4.35ZM345.79 40h4.35v5.1h-4.35ZM345.79 45.5h4.35v5.1h-4.35ZM345.79 51h4.35v5.1h-4.35ZM345.79 56.5h4.35v5.1h-4.35ZM365.21 40h4.35v5.1h-4.35ZM370.06 45.5h4.35v5.1h-4.35ZM374.91 56.5h4.35v5.1h-4.35ZM379.76 40h4.35v5.1h-4.35ZM379.76 45.5h4.35v5.1h-4.35ZM389.47 45.5h4.35v5.1h-4.35ZM418.59 51h4.35v5.1h-4.35ZM428.29 40h4.35v5.1h-4.35ZM428.29 51h4.35v5.1h-4.35Z"/>
+<path fill="#506583" opacity="0.25" d="M273 40h4.35v5.1h-4.35ZM277.85 51h4.35v5.1h-4.35ZM287.56 45.5h4.35v5.1h-4.35ZM287.56 51h4.35v5.1h-4.35ZM287.56 56.5h4.35v5.1h-4.35ZM306.97 40h4.35v5.1h-4.35ZM316.68 56.5h4.35v5.1h-4.35ZM331.24 40h4.35v5.1h-4.35ZM355.5 40h4.35v5.1h-4.35ZM360.35 56.5h4.35v5.1h-4.35ZM365.21 56.5h4.35v5.1h-4.35ZM370.06 51h4.35v5.1h-4.35ZM374.91 45.5h4.35v5.1h-4.35ZM379.76 51h4.35v5.1h-4.35ZM379.76 56.5h4.35v5.1h-4.35ZM384.62 56.5h4.35v5.1h-4.35ZM423.44 56.5h4.35v5.1h-4.35Z"/>
+<path fill="#506583" opacity="0.39" d="M273 45.5h4.35v5.1h-4.35ZM277.85 45.5h4.35v5.1h-4.35ZM277.85 56.5h4.35v5.1h-4.35ZM287.56 40h4.35v5.1h-4.35ZM297.26 51h4.35v5.1h-4.35ZM297.26 56.5h4.35v5.1h-4.35ZM311.82 40h4.35v5.1h-4.35ZM316.68 51h4.35v5.1h-4.35ZM331.24 45.5h4.35v5.1h-4.35ZM340.94 51h4.35v5.1h-4.35ZM355.5 51h4.35v5.1h-4.35ZM360.35 40h4.35v5.1h-4.35ZM360.35 51h4.35v5.1h-4.35ZM384.62 51h4.35v5.1h-4.35ZM394.32 51h4.35v5.1h-4.35ZM399.18 40h4.35v5.1h-4.35ZM404.03 40h4.35v5.1h-4.35ZM408.88 51h4.35v5.1h-4.35ZM408.88 56.5h4.35v5.1h-4.35ZM413.74 56.5h4.35v5.1h-4.35ZM418.59 56.5h4.35v5.1h-4.35ZM428.29 45.5h4.35v5.1h-4.35ZM433.15 40h4.35v5.1h-4.35ZM433.15 51h4.35v5.1h-4.35Z"/>
+<path fill="#506583" opacity="0.53" d="M273 51h4.35v5.1h-4.35ZM282.71 40h4.35v5.1h-4.35ZM292.41 40h4.35v5.1h-4.35ZM297.26 40h4.35v5.1h-4.35ZM302.12 51h4.35v5.1h-4.35ZM316.68 45.5h4.35v5.1h-4.35ZM321.53 40h4.35v5.1h-4.35ZM321.53 56.5h4.35v5.1h-4.35ZM331.24 56.5h4.35v5.1h-4.35ZM336.09 40h4.35v5.1h-4.35ZM340.94 40h4.35v5.1h-4.35ZM355.5 45.5h4.35v5.1h-4.35ZM374.91 51h4.35v5.1h-4.35ZM384.62 45.5h4.35v5.1h-4.35ZM389.47 51h4.35v5.1h-4.35ZM418.59 40h4.35v5.1h-4.35Z"/>
+<path fill="#506583" opacity="0.67" d="M282.71 51h4.35v5.1h-4.35ZM292.41 45.5h4.35v5.1h-4.35ZM311.82 45.5h4.35v5.1h-4.35ZM316.68 40h4.35v5.1h-4.35ZM336.09 45.5h4.35v5.1h-4.35ZM336.09 56.5h4.35v5.1h-4.35ZM340.94 45.5h4.35v5.1h-4.35ZM350.65 40h4.35v5.1h-4.35ZM374.91 40h4.35v5.1h-4.35ZM394.32 45.5h4.35v5.1h-4.35ZM404.03 51h4.35v5.1h-4.35ZM408.88 40h4.35v5.1h-4.35ZM413.74 40h4.35v5.1h-4.35ZM418.59 45.5h4.35v5.1h-4.35ZM423.44 40h4.35v5.1h-4.35ZM423.44 51h4.35v5.1h-4.35ZM433.15 56.5h4.35v5.1h-4.35Z"/>
+<path fill="#506583" opacity="0.81" d="M282.71 56.5h4.35v5.1h-4.35ZM302.12 56.5h4.35v5.1h-4.35ZM306.97 45.5h4.35v5.1h-4.35ZM306.97 51h4.35v5.1h-4.35ZM326.38 40h4.35v5.1h-4.35ZM326.38 56.5h4.35v5.1h-4.35ZM350.65 45.5h4.35v5.1h-4.35ZM350.65 51h4.35v5.1h-4.35ZM365.21 51h4.35v5.1h-4.35ZM384.62 40h4.35v5.1h-4.35ZM389.47 40h4.35v5.1h-4.35ZM389.47 56.5h4.35v5.1h-4.35ZM394.32 40h4.35v5.1h-4.35ZM394.32 56.5h4.35v5.1h-4.35ZM399.18 51h4.35v5.1h-4.35ZM404.03 45.5h4.35v5.1h-4.35ZM404.03 56.5h4.35v5.1h-4.35ZM408.88 45.5h4.35v5.1h-4.35ZM413.74 45.5h4.35v5.1h-4.35ZM423.44 45.5h4.35v5.1h-4.35ZM428.29 56.5h4.35v5.1h-4.35ZM433.15 45.5h4.35v5.1h-4.35Z"/>
+<path fill="#506583" opacity="0.95" d="M292.41 51h4.35v5.1h-4.35ZM311.82 56.5h4.35v5.1h-4.35ZM336.09 51h4.35v5.1h-4.35ZM340.94 56.5h4.35v5.1h-4.35ZM350.65 56.5h4.35v5.1h-4.35ZM355.5 56.5h4.35v5.1h-4.35ZM360.35 45.5h4.35v5.1h-4.35ZM365.21 45.5h4.35v5.1h-4.35ZM370.06 40h4.35v5.1h-4.35ZM370.06 56.5h4.35v5.1h-4.35ZM399.18 45.5h4.35v5.1h-4.35ZM399.18 56.5h4.35v5.1h-4.35ZM413.74 51h4.35v5.1h-4.35Z"/>
+<path d="M355 63v24" fill="none" stroke="#344860" stroke-width="2.2" marker-end="url(#tip)"/>
+<rect x="252" y="89" width="206" height="140" rx="5" fill="#f4f1fd" stroke="#7353ad" stroke-width="1.8" />
+<text x="355" y="114" font-size="20" font-weight="650" fill="#4a357c" >Transformer × L</text>
+<rect x="264" y="126" width="182" height="30" rx="5" fill="#fff" stroke="#9682bd" stroke-width="1.8" />
+<text x="355" y="147.3" font-size="18" font-weight="500" fill="#182c44" >自注意力</text>
+<rect x="264" y="158" width="182" height="30" rx="5" fill="#e5f0ff" stroke="#2866af" stroke-width="1.8" />
+<text x="355" y="179.3" font-size="18" font-weight="500" fill="#182c44" >文本交叉注意力</text>
+<rect x="264" y="190" width="182" height="30" rx="5" fill="#fff" stroke="#9682bd" stroke-width="1.8" />
+<text x="355" y="211.3" font-size="18" font-weight="500" fill="#182c44" >前馈网络</text>
+<path d="M201 250H224V173H263" fill="none" stroke="#344860" stroke-width="2.2" marker-end="url(#tip)"/>
+<text x="225" y="160" font-size="17" font-weight="600" fill="#2866af" font-family="Georgia,serif" font-style="italic">K,V</text>
+<path d="M355 230v19" fill="none" stroke="#344860" stroke-width="2.2" marker-end="url(#tip)"/>
+<rect x="252.5" y="250" width="205" height="38" rx="5" fill="#f3f5f8" stroke="#7a8694" stroke-width="1.8" />
+<text x="355" y="275.3" font-size="18" font-weight="600" fill="#182c44" >CFG 与欧拉更新</text>
+<path d="M458 269H482V75H359" fill="none" stroke="#344860" stroke-width="2.2" marker-end="url(#tip)"/>
+<circle cx="355" cy="75" r="3" fill="#344860"/>
+<text x="459" y="65" font-size="18" font-weight="600" fill="#7353ad" font-family="Georgia,serif" font-style="italic">× K</text>
+<path d="M355 289v21" fill="none" stroke="#344860" stroke-width="2.2" marker-end="url(#tip)"/>
+<rect x="251.5" y="312" width="207" height="44" rx="5" fill="#e2f4ed" stroke="#117968" stroke-width="1.8" />
+<text x="355" y="340.65" font-size="19" font-weight="600" fill="#182c44" >音频 VAE 解码器</text>
+<path d="M251 334H225" fill="none" stroke="#344860" stroke-width="2.2" marker-end="url(#tip)"/>
+<rect x="113" y="312" width="110" height="44" rx="5" fill="#e2f4ed" stroke="#117968" stroke-width="1.8" />
+<text x="168" y="340.65" font-size="19" font-weight="600" fill="#182c44" >声码器</text>
+<path d="M113 334H94" fill="none" stroke="#344860" stroke-width="2.2" marker-end="url(#tip)"/>
+<path d="M9 333.25v1.5M10.82 329.93v8.15M12.64 332.79v2.41M14.46 324.81v18.38M16.28 316.95v34.1M18.1 318.16v31.69M19.92 330.07v7.86M21.74 320.75v26.49M23.56 311.83v44.34M25.38 315.52v36.97M27.2 328.48v11.04M29.02 325.37v17.26M30.84 321.03v25.94M32.66 325.34v17.31M34.48 331.72v4.57M36.3 333.18v1.65M38.12 328.87v10.26M39.94 324.68v18.65M41.76 327.46v13.07M43.58 328.33v11.34M45.4 316.5v35.01M47.22 312.91v42.18M49.04 321.64v24.73M50.86 328.88v10.23M52.68 316.17v35.66M54.5 314.57v38.87M56.32 323.35v21.29M58.14 331.99v4.02M59.96 326.71v14.58M61.78 329.03v9.94M63.6 332.99v2.01M65.42 333.24v1.52M67.24 326.85v14.3M69.06 320.01v27.98M70.88 320.61v26.78M72.7 331.26v5.48M74.52 320.4v27.2M76.34 311.59v44.82M78.16 315.31v37.39M79.98 329.02v9.96M81.8 323.34v21.31M83.62 317.76v32.47M85.44 322.3v23.41M87.26 330.7v6.61M89.08 331.48v5.04" stroke="#117968" stroke-width="1.45" stroke-linecap="round"/></g></svg>

@@ -1,54 +1,68 @@
-<p align="center">
-  <img src="docs/assets/lycheeaudio.svg" width="100%" alt="LycheeAudio by LycheeAILab. Set the scene. Direct every voice.">
-</p>
+<div align="center">
+
+<br>
 
 <p align="center">
-  <strong><a href="https://lycheeailab.github.io/LycheeAudio/">Explore the demo ↗</a></strong>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="ARCHITECTURE.md">Architecture</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="README.zh-CN.md">简体中文</a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/wordmark-dark.svg">
+  <img src="figures/wordmark-light.svg" width="350" alt="LycheeAudio">
+</picture>
 </p>
 
-**LycheeAudio** is a text-to-speech (TTS) model for multi-speaker dialogue. Describe the scene and the voices in natural language, then write the dialogue in the same prompt. LycheeAudio closely follows your directions for each turn, from a hesitant pause to a sudden change of pace, and renders the conversation as one continuous stereo track.
+**Multi-Speaker TTS with Natural&nbsp;Language&nbsp;Control**
 
-## One script, two readings
+**English** &nbsp; | &nbsp; [简体中文](README.zh-CN.md)
 
-Ning and Chuan meet on the platform as the last train pulls in. The words stay the same. A laugh or a pause changes what they mean.
+<a href="https://lycheeailab.github.io/LycheeAudio/"><img src="figures/badge-demo.svg" alt="Prompt Demo"></a> <a href="https://lab.lycheeai.com.cn/lychee-audio#online"><img src="figures/badge-studio.svg" alt="Online Studio"></a> <a href="ARCHITECTURE.md"><img src="figures/badge-model.svg" alt="Architecture"></a>
 
-| Dialogue | [An old joke ↗](https://lycheeailab.github.io/LycheeAudio/#last-train) | [A goodbye ↗](https://lycheeailab.github.io/LycheeAudio/#last-train/2) |
-| --- | --- | --- |
-| **Ning** “You’re late again.” | She playfully draws out *again*. | Her voice catches on *again*. |
-| **Chuan** “You waited?” | He jumps in, delighted. | He whispers in disbelief. |
-| **Ning** “I always do.” | She laughs before answering. | She exhales, waits a beat and speaks almost to herself. |
+</div>
 
-<details>
-<summary><strong>Read the full prompt for <em>A goodbye</em></strong></summary>
+**LycheeAudio** is a multi-speaker text-to-speech model from [LycheeAILab](https://github.com/LycheeAILab). Describe the scene, the voices and the dialogue in a single prompt. LycheeAudio closely follows your directions for each speaker’s tone, pacing and timing, generating the entire conversation as one continuous stereo track.
+
+## News
+
+- **2026.12.18** &nbsp; We released the [prompt demo](https://lycheeailab.github.io/LycheeAudio/) and [architecture notes](ARCHITECTURE.md) without model weights or inference code.
+
+## Model Overview
+
+<p align="center">
+  <a href="figures/overview.svg"><picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/overview.mobile.dark.svg">
+    <source media="(max-width: 600px)" srcset="figures/overview.mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="figures/overview.dark.svg">
+    <img src="figures/overview.svg" width="96%" alt="Gemma encodes the scene, directions and dialogue. The audio transformer attends to the text context at each sampling step, then a VAE decoder and vocoder produce stereo audio.">
+  </picture></a>
+</p>
+
+- **Text conditioning.** A learned connector maps Gemma features to the context used in cross-attention.
+- **Multi-speaker generation.** The *L*-layer audio transformer refines all turns together over *K* sampling steps.
+- **Stereo decoding.** The audio VAE decoder and vocoder turn the final latents into a stereo waveform.
+
+[Architecture and sampling equations →](ARCHITECTURE.md)
+
+## Prompt Examples
+
+### The last train · Two speakers
 
 > The last train pulls in as Ning and Chuan meet on the platform. Ning has a low, warm female voice. Chuan has a bright male voice and is slightly out of breath.
 >
-> Ning tries to sound casual, but her voice catches on the last word. “You’re late again.”
+> **Ning** teases him, stretching out the last word. “You’re late again.”<br>**Chuan** jumps in, delighted. “You waited?”<br>**Ning** gives a short laugh and answers lightly. “I always do.”
+
+In the second take, Ning takes a breath and waits a beat before saying *“I always do.”* The words stay the same, but the joke becomes a goodbye.
+
+[An old joke](https://lycheeailab.github.io/LycheeAudio/#last-train)　·　[A goodbye](https://lycheeailab.github.io/LycheeAudio/#last-train/2)
+
+<details>
+<summary><strong>On air · Three speakers</strong></summary>
+
+> Two hosts are in a radio studio. Jo has a clear, high female voice. Max has a smooth baritone. The producer, Rae, has a low, slightly raspy female voice.
 >
-> Chuan asks in a whisper, barely believing it. “You waited?”
->
-> Ning lets out a breath, waits a beat and answers almost to herself. “I always do.”
+> **Jo** asks casually, mid-yawn. “Are we live?”<br>**Max** replies slowly, sounding certain. “In five seconds.”<br>After a long beat, **Rae** delivers the news in a perfectly flat voice. “You’ve been live for a minute.”
+
+[Deadpan](https://lycheeailab.github.io/LycheeAudio/#on-air)　·　[Panic](https://lycheeailab.github.io/LycheeAudio/#on-air/2)
 
 </details>
 
-[Compare the two prompts](https://lycheeailab.github.io/LycheeAudio/#last-train)　·　[Try a three-speaker scene](https://lycheeailab.github.io/LycheeAudio/#on-air)
+## Acknowledgements
 
-## Architecture
-
-LycheeAudio represents the entire conversation on **one audio timeline**. The Gemma encoder and audio connector encode the full prompt once. An LTX-2.5 audio transformer uses this context at each sampling step to update all turns together.
-
-<img src="figures/architecture.svg" width="100%" alt="A. Gemma hidden states produce text context for an iterative audio velocity model and a stereo decoder. B. Each audio block contains gated self-attention with RoPE, text cross-attention and a gated feed-forward layer, with three residual connections.">
-
-**Figure 1.** (a) Text conditioning, iterative latent sampling and stereo waveform decoding. (b) One of the $L$ audio transformer blocks. Audio queries attend to text keys and values between the self-attention and feed-forward sublayers.
-
-[Architecture and equations](ARCHITECTURE.md)　·　[Vector figure](figures/architecture.svg)　·　[TikZ source](figures/architecture.tex)
-
-## Release status
-
-This preview includes the [interactive demo](https://lycheeailab.github.io/LycheeAudio/), prompt examples and architecture notes. Model weights and inference code are not included. To explore the demo locally, open [`docs/index.html`](docs/index.html) in a browser after cloning the repository.
-
-Built with audio components from [LTX-2](https://github.com/Lightricks/LTX-2) and the [Gemma](https://github.com/google-deepmind/gemma) text encoder.
+LycheeAudio builds on [Lightricks’ LTX-2.5](https://github.com/Lightricks/LTX-2) audio components and [Google DeepMind’s Gemma](https://github.com/google-deepmind/gemma) text encoder.
