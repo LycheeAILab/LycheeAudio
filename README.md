@@ -21,8 +21,16 @@
 
 ## News
 
-- **Next release** &nbsp; We plan to publish the model weights on Hugging Face.
-- **2026.12.18** &nbsp; We released the [model and inference code](#inference) and five [two-speaker demos](#audio-demos) with their original prompts.
+- **Coming next** &nbsp; We plan to publish the **LycheeAudio Preview** weights on Hugging Face.
+- **2026.12.18** &nbsp; We released the model and inference code for **LycheeAudio Preview**, along with five two-speaker demos and their original prompts.
+
+## Models
+
+| Model | Status | Resources |
+| --- | --- | --- |
+| **LycheeAudio Preview** | Current release | [Inference code](#inference) · [Audio demos](#audio-demos) |
+| **LycheeAudio Lite** | Upcoming | — |
+| **LycheeAudio Pro** | Upcoming | — |
 
 ## Model Overview
 
